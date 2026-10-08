@@ -9,4 +9,4 @@ Visualization lead (1-2 people) (Savanna) Makes figures consistent and publica
 Literature and writing lead (1-2 people) (Keira)      Leads the literature review, reference list and editing of the report
 If a member of the group is not contributing, we will first try to contact them to try and discuss the issue ourselves. If the issue doesn't resolve we will contact Joey or the TA's.
 
-Alecsa Villeneuve, Keira Stanley, Jakob Ducharme, Savanna Spitale
+Alecsa Villeneuve, Keira Stanley, Jakob Ducharme, Savanna Spitale, Avery Clandfield
