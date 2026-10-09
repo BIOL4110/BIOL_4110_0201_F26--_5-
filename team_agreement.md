@@ -1,4 +1,4 @@
-BIOL 4110 Agreement Form
+## BIOL 4110 Agreement Form
 
 We plan to communicate through iMessage's, if that fails, backup is school email.
 We plan to meet once a week either Monday, Wednesday, or Friday before 12:30.
