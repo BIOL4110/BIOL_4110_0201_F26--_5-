@@ -4,6 +4,7 @@ Group 5 projects
 #Project Overview#
 
 [research question, hypotheses, breif description of project]
+
 This project uses Ontario Forest Biomonitoring Network data from 2008 and 2014.
 
 #Data Source & Citation#
@@ -28,7 +29,7 @@ We acknowledge the Ontario Ministry of the Environment, Conservation and Parks O
 #Obtaining the raw data#
 
 Visit github repository: 
-[link](https://github.com/BIOL_4110_0201_F26--_5-/main/data/raw) 
+[link](https://github.com/BIOL_4110_0201_F26--_5-/tree/main/data/raw) 
 github.com/BIOL_4110_0201_F26--_5-/main/data/raw
 
 [if data is too big to put into github we need to include steps for another way to obtain it]
