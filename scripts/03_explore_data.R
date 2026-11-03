@@ -5,50 +5,46 @@ library(readr)
 library(dplyr)
 library(ggplot2)
 
-## import dataset
+# filter raw datasets for entries only from 2008 and 2014
 
-chond_data <- read.csv( here::here("data", "raw", "chond-data.csv")) 
-
-
-# lists all 20 ray species for our project
-
-ray_species <- c("Leucoraja_naevus", 
-                 "Leucoraja_erinacea",
-                 "Leucoraja_ocellata", 
-                 "Amblyraja_radiata",  
-                 "Raja_miraletus", 
-                 "Raja_montagui",  
-                 "Raja_microocellata", 
-                 "Raja_brachyura",  
-                 "Raja_asterias", 
-                 "Raja_clavata",  
-                 "Beringraja_binoculata",  
-                 "Torpedo_californica",  
-                 "Torpedo_marmorata", 
-                 "Torpedo_torpedo", 
-                 "Rhinobatos_productus", 
-                 "Aetobatus_flagellum", 
-                 "Myliobatis_californicus", 
-                 "Manta_birostris", 
-                 "Dasyatis_americana", 
-                 "Pteroplatytrygon_violacea" 
+WoodyDebris <- Woodydebris_data |> 
+  filter(Year %in% c(2008, 2014))
   
-)
+TreeRegen <- TreeRegen_data |> 
+  filter(Year %in% c(2008, 2014))
 
-## create ray dataset
-ray_data <- chond_data |> 
-  filter(species %in% ray_species) |> 
-  select("id",
-           "species",
-           "maxwt_all",
-           "log_wt",
-           "rmax",
-           "t_median",
-           "t_med_corr",
-           "invtemp",
-           "invtemp_scaled",
-           "depth_median",
-           "depth_scaled"
-    )
-print(ray_data)
-View(ray_data)
+InvasivePlant <- InvasivePlant_data |> 
+  filter(Year %in% c(2008, 2014))
+
+DeclineIndex <- DeclineIndex_data |> 
+  filter(Year %in% c(2008, 2014))
+
+#remove repeated plot - year entries
+
+woody_plots <- WoodyDebris |> 
+  distinct(Plot, Year)
+  
+TreeRegen_plots <- TreeRegen |> 
+  distinct(Plot, Year)
+
+InvasivePlant_plots <- InvasivePlant |> 
+  distinct(Plot, Year)
+  
+DeclineIndex_plots <- DeclineIndex |> 
+  distinct(Plot, Year)
+
+#coerce Year column to only return numeric values
+DeclineIndex_plots <- DeclineIndex_plots |> 
+  mutate(Year = as.numeric(Year))
+
+#find matching plots and years across datasets
+
+match_plot <- woody_plots |> 
+  inner_join(TreeRegen_plots, by = c("Plot", "Year")) |> 
+  inner_join(InvasivePlant_plots, by = c("Plot", "Year")) |> 
+  inner_join(DeclineIndex_plots, by = c("Plot", "Year"))
+
+match_plot |> 
+  count(Year)
+
+
