@@ -29,8 +29,8 @@ We acknowledge the Ontario Ministry of the Environment, Conservation and Parks O
 #Obtaining the raw data#
 
 Visit github repository: 
-[link](https://github.com/BIOL_4110_0201_F26--_5-/tree/main/data/raw) 
-github.com/BIOL_4110_0201_F26--_5-/main/data/raw
+[link](https://github.com/BIOL4110/BIOL_4110_0201_F26--_5-/tree/main/data/raw)
+github.com/BIOL4110/BIOL_4110_0201_F26--_5-/tree/main/data/raw 
 
 [if data is too big to put into github we need to include steps for another way to obtain it]
 
