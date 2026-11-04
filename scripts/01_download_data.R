@@ -2,19 +2,23 @@
 
 library(here)
 
-Woodydebris_data <- readxl::read_excel(
-  here::here("data", "raw", "OFBN_WoodyDebris_data.xlsx"), sheet = "WoodyDebris")
+Woodydebris_data <- readr::read_csv(
+  here::here("data", "raw", "OFBN_WoodyDebris_data.csv")
+)
 
-TreeRegen_data <- readxl::read_excel(
-  here::here("data", "raw", "OFBN_TreeRegeneration_data.xlsx"), sheet = "Regen_Data")
+TreeRegen_data <- readr::read_csv(
+  here::here("data", "raw", "OFBN_TreeRegeneration_data.csv"))
 
-IndividualMatureTree_data <- readxl::read_excel(
-  here::here("data", "raw", "OFBN_IndividualMatureTree_data.xlsx"), sheet = "MatureTree")
+IndividualMatureTree_data <- readr::read_csv(
+  here::here("data", "raw", "OFBN_IndividualMatureTree_data.csv"))
 
-DeclineIndex_data <- readxl::read_excel(
-  here::here("data", "raw", "OFBN_DeclineIndex.xlsx"), sheet = "DI Plot-Year Averages")
+DeclineIndex_data <- readr::read_csv(
+  here::here("data", "raw", "OFBN_DeclineIndex.csv"))
 
-InvasivePlant_data <- readxl::read_excel(
-  here::here("data", "raw", "OFBN_Invasiveplant_data.xlsx"), sheet = "Invasive_Presences")
+InvasivePlant_data <- readr::read_csv(
+  here::here("data", "raw", "OFBN_Invasiveplant_data.csv"))
+
+TreeSpecies_data <- readr::read_csv(
+  here::here("data", "raw", "OFBN_TreeSpecies_data.csv"))
 
 
