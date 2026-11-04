@@ -1,0 +1,58 @@
+﻿TreeSpecies_ID,TreeSpecies_Abr,Common Name,Latin Name,Deciduous,Conifers,Native
+0,None,,,,,
+3,Ab,Black Ash,Fraxinus nigra,TRUE,FALSE,YES
+5,Ag,Green Ash,Fraxinus pensylvanica,TRUE,FALSE,YES
+6,Aw,White Ash,Fraxinus americana,TRUE,FALSE,YES
+7,Bd,Basswood,Tilia americana,TRUE,FALSE,YES
+8,Be,American Beech,Fagus grandifolia,TRUE,FALSE,YES
+9,Bn,Butternut,Juglans cinerea,TRUE,FALSE,YES
+10,Bw,White Birch,Betula papyrifera,TRUE,FALSE,YES
+11,By,Yellow Birch,Betula alleghaniensis,TRUE,FALSE,YES
+12,Cb,Black Cherry,Prunus serotina,TRUE,FALSE,YES
+13,Ce,Eastern White Cedar,Thuja occidentalis,FALSE,TRUE,YES
+16,Ew,White Elm (or American elm),Ulmus americana,TRUE,FALSE,YES
+17,Fb,Balsam Fir,Abies balsamifera,FALSE,TRUE,YES
+18,He,Eastern Hemlock,Tsuga canadensis,FALSE,TRUE,YES
+19,Hib,Bitternut Hickory,Carya cordiformis,TRUE,FALSE,YES
+20,His,Shagbark Hickory,Carya ovata,TRUE,FALSE,YES
+21,I,Ironwood,Ostrya virginiana,TRUE,FALSE,YES
+22,Mb,Black Maple,Acer nigrum,TRUE,FALSE,YES
+23,Mh,Sugar Maple aka Hard Maple,Acer saccharum,TRUE,FALSE,YES
+24,Mn,Mountain Maple,Acer pensylvanicum,TRUE,FALSE,YES
+25,Mr,Red Maple,Acer rubrum,TRUE,FALSE,YES
+32,Or,Red Oak,Quercus rubra,TRUE,FALSE,YES
+33,Ow,White Oak,Ouercus alba,TRUE,FALSE,YES
+34,Po,Unknown Poplar,Populus spp,TRUE,FALSE,
+35,Pob,Balsam Poplar,Populus balsamifera,TRUE,FALSE,YES
+36,Pol,Large-tooth Aspen,Populus grandidentata,TRUE,FALSE,YES
+37,Pot,Trembling Aspen,Populus tremuloides,TRUE,FALSE,YES
+38,Pw,White Pine,Pinus strobus,FALSE,TRUE,YES
+40,Sw,White Spruce,Picea glauca,FALSE,TRUE,YES
+41,Tu,Tulip-tree,Lirodendron tulipifera,TRUE,FALSE,YES
+43,X,Dead,,FALSE,FALSE,
+44,XX,Unknown species,,TRUE,FALSE,
+45,C,Unknown Conifer,Unknown,FALSE,TRUE,
+46,H,Unknown Hardwood,Unknown,TRUE,FALSE,
+47,Wi,Willow spp,Salix spp.,TRUE,FALSE,
+48,A,Ash,Fraxinus spp.,TRUE,FALSE,YES
+49,Msi,Silver Maple,Acer saccharinum,TRUE,FALSE,YES
+50,Mst,Striped Maple aka Moosewood,Acer pensylvanicum,TRUE,FALSE,YES
+51,Z,Could Not Assess or Missing,,FALSE,FALSE,
+52,Ob,Bur oak,Quercus macrocarpa,TRUE,FALSE,YES
+53,Cc,Chokecherry,Prunus virginiana,TRUE,FALSE,YES
+54,Svb,Serviceberry,Amelanchier sp,TRUE,FALSE,YES
+55,Ar,Red ash,Fraxinus pensylvanica,TRUE,FALSE,YES
+56,Wb,Black Walnut,Juglans nigra,TRUE,FALSE,YES
+57,Cp,Pin Cherry,Prunus pensylvanica,TRUE,FALSE,YES
+58,Msoft,Red or Silver maple (all red maple in plots),Acer rubrum OR Acer saccharinum,TRUE,FALSE,YES
+59,Pb,Balsam Poplar,Populus balsamifera,TRUE,FALSE,YES
+60,Pt,Trembling aspen,Populus tremuloides,TRUE,FALSE,YES
+61,Bf,Balsam Fir,Abies balsamifera,FALSE,TRUE,YES
+62,Hs,Shagbark hickory,Carya ovata,TRUE,FALSE,YES
+63,Hb,Bitternut Hickory,Carya cordiformis,TRUE,FALSE,YES
+64,Unknown,Unknown species,,TRUE,FALSE,
+66,Mm,Mountain Maple,Acer spicatum,TRUE,FALSE,YES
+67,Mman,Manitoba Maple aka Ash-leaved Maple aks Box-elder,Acer negundo,TRUE,FALSE,
+68,M,Maple species,Acer spp,TRUE,FALSE,
+69,Sn,Spruce Norway (introduced),Picea abies,FALSE,TRUE,
+70,Pl,Large-tooth Aspen,Populus grandidentata,TRUE,FALSE,
