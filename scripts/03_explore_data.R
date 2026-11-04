@@ -1,5 +1,10 @@
 ## 03_explore_data
 
+##useful sources in tidying data include:
+#https://github.com/rstudio/cheatsheets/blob/main/data-import.pdf
+#https://stat545.stat.ubc.ca/tutorials/tibble_join/
+#https://www.washstat.org/seminars/2015/20150428_datascience_docs/data-wrangling-cheatsheet.pdf
+
 library(here)
 library(readr)
 library(dplyr)
@@ -85,8 +90,8 @@ View(TreeRegenStatus)
 NativeSeedlings <- TreeRegenStatus |> 
   filter(Native == "YES") |> 
   group_by(Plot, Year) |> 
-  summarise(NativeSeedlings = sum(Total_Seedlings))
-#ungroup()
+  summarise(NativeSeedlings = sum(Total_Seedlings)) |> 
+  ungroup()
 
 View(NativeSeedlings)
 
@@ -94,5 +99,17 @@ View(NativeSeedlings)
 
 View(InvasivePlant)
 
-select(Plot, AccessPoint)
-x_join
+##make an if statement where if invasive present = 1; else invasive absent = 0
+InvasivePresence <- InvasivePlant |> 
+  group_by(Plot, Year) |> 
+  summarise(InvasivePresence == "Present")
+
+##compare to 143 plots afterwards
+  
+View(DeclineIndex)
+
+DeclineIndex |> 
+na.omit()
+
+
+View(WoodyDebris)
