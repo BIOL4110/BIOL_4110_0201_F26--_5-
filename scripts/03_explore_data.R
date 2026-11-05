@@ -99,17 +99,36 @@ View(NativeSeedlings)
 
 View(InvasivePlant)
 
-##make an if statement where if invasive present = 1; else invasive absent = 0
-InvasivePresence <- InvasivePlant |> 
-  group_by(Plot, Year) |> 
-  summarise(InvasivePresence == "Present")
+##if statement where invasive presence returns TRUE for present, FALSE for absent
 
+invasive_presence = c() 
+for (plot_num in 3:111) {
+  invasive_aggregate <- InvasivePlant[InvasivePlant$Plot == plot_num,]
+  if (any(invasive_aggregate$InsidePlot == "Present", na.rm = TRUE)) {
+    invasive_presence[as.character(plot_num)] = TRUE
+  } else {
+    invasive_presence[as.character(plot_num)] = FALSE 
+  }
+}
+##loop runs non existent plots
+##doesnt differentiate between NA and absent
+##doesnt differentiate between years
+
+invasive_presence <- InvasivePlant |> 
+  group_by(Plot) |> 
+  summarise()
+invasive_presence = c()
+if any(InsidePlot == "Present", na.rm = TRUE)
+#i need to store value
+  invasive_presence = "Present"
+else if any(is.na(InsidePlot == NA))
+  invasive_presence = "Inconclusive"
+else 
+  invasive_presence = "Absent"
+  
 ##compare to 143 plots afterwards
   
 View(DeclineIndex)
-
-DeclineIndex |> 
-na.omit()
-
+## need to remove columns 4-14
 
 View(WoodyDebris)
