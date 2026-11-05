@@ -14,10 +14,10 @@ Data was obtained from the Ontario Ministry of the Environment, Conservation and
 Government of Ontario, Ministry of the Environment, Conservation and Parks. (n.d.). Ontario Forest Biomonitoring Network [Data set]. Ontario Data Catalogue. Retrieved November 3, 2026, from https://data.ontario.ca/dataset/ontario-forest-biomonitoring-network
 
 Files used: 
-- OFBN_WoodyDebris_data.cvs
-- OFBN_TreeRegeneration_data.cvs
-- OFBN_DeclineIndex.cvs
-- OFBN_Invasiveplant_data.cvs
+- OFBN_WoodyDebris_data.csv
+- OFBN_TreeRegeneration_data.csv
+- OFBN_DeclineIndex.csv
+- OFBN_Invasiveplant_data.csv
 
 #Data Licence#
 
