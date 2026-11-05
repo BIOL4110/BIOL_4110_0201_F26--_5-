@@ -1,6 +1,6 @@
 ## 03_explore_data
 
-##useful sources in tidying data include:
+##useful sources for tidying data include:
 #https://github.com/rstudio/cheatsheets/blob/main/data-import.pdf
 #https://stat545.stat.ubc.ca/tutorials/tibble_join/
 #https://www.washstat.org/seminars/2015/20150428_datascience_docs/data-wrangling-cheatsheet.pdf
@@ -73,7 +73,7 @@ View(TreeSpecies_data)
 
 #select Species ID and Native status
 NativeStatus <- TreeSpecies_data |> 
-  select(TreeSpecies_ID, Native)  
+select(TreeSpecies_ID, Native)  
   #na.omit()
 
 #add native status to regeneration data by matching species ID
@@ -110,25 +110,19 @@ for (plot_num in 3:111) {
     invasive_presence[as.character(plot_num)] = FALSE 
   }
 }
-##loop runs non existent plots
-##doesnt differentiate between NA and absent
-##doesnt differentiate between years
 
-invasive_presence <- InvasivePlant |> 
-  group_by(Plot) |> 
-  summarise()
-invasive_presence = c()
-if any(InsidePlot == "Present", na.rm = TRUE)
-#i need to store value
-  invasive_presence = "Present"
-else if any(is.na(InsidePlot == NA))
-  invasive_presence = "Inconclusive"
-else 
-  invasive_presence = "Absent"
-  
+invasive_presence2 <-  InvasivePlant %>%
+  mutate(invs_pr = case_when(when_any(AccessPoint == "Present",
+                     WalktoPlot == "present",
+                     InsidePlot == "present") ~ 1,
+                     Observations == 	"No invasive species observed at access, along trail or in plot" ~ 0))%>%
+           distinct(Plot, Date, .keep_all = T)
+
+
 ##compare to 143 plots afterwards
-  
-View(DeclineIndex)
-## need to remove columns 4-14
 
-View(WoodyDebris)
+CWD_sum <- WoodyDebris |> 
+  group_by(Plot, Year) |> 
+  summarise(CWD_sum = sum(`Diameter Debris (cm)`)) |> 
+  na.omit() |> 
+  ungroup()
