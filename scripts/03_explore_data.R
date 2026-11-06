@@ -99,27 +99,21 @@ View(NativeSeedlings)
 
 View(InvasivePlant)
 
-##if statement where invasive presence returns TRUE for present, FALSE for absent
-
-invasive_presence = c() 
-for (plot_num in 3:111) {
-  invasive_aggregate <- InvasivePlant[InvasivePlant$Plot == plot_num,]
-  if (any(invasive_aggregate$InsidePlot == "Present", na.rm = TRUE)) {
-    invasive_presence[as.character(plot_num)] = TRUE
-  } else {
-    invasive_presence[as.character(plot_num)] = FALSE 
-  }
-}
-
-invasive_presence2 <-  InvasivePlant %>%
-  mutate(invs_pr = case_when(when_any(AccessPoint == "Present",
-                     WalktoPlot == "present",
-                     InsidePlot == "present") ~ 1,
-                     Observations == 	"No invasive species observed at access, along trail or in plot" ~ 0))%>%
+##TA wrote this; unsure if it works 
+invasive_presence2 <-  InvasivePlant |> 
+  mutate(invs_pr = case_when(if_any(AccessPoint == "Present",
+                     WalktoPlot == "Present",
+                     InsidePlot == "Present") ~ 1,
+                     Observations == 	"No invasive species observed at access, along trail or in plot" ~ 0)) |> 
            distinct(Plot, Date, .keep_all = T)
 
+## use this for clean dataset; returns column with invasive presences where TRUE = Present, FALSE = Absent
+invasive_presence3 <- InvasivePlant |> 
+  group_by(Plot, Year) |> 
+    summarise(invs_pr = any(if_any(c(AccessPoint, WalktoPlot, InsidePlot), ~ .x == "Present"), na.rm = TRUE)) |>
+      ungroup()
 
-##compare to 143 plots afterwards
+##column returns sum of Diameter of debris 
 
 CWD_sum <- WoodyDebris |> 
   group_by(Plot, Year) |> 
