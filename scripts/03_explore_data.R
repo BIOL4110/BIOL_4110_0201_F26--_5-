@@ -4,10 +4,12 @@
 #https://github.com/rstudio/cheatsheets/blob/main/data-import.pdf
 #https://stat545.stat.ubc.ca/tutorials/tibble_join/
 #https://www.washstat.org/seminars/2015/20150428_datascience_docs/data-wrangling-cheatsheet.pdf
+#https://dplyr.tidyverse.org/reference/across.html
 
 library(here)
 library(readr)
 library(dplyr)
+library(data.table)
 
 # filter raw datasets to only include entries from 2008 and 2014
 
@@ -57,9 +59,9 @@ View(TreeRegen)
 #rename column name 
 
 TreeRegen <- TreeRegen |> 
-  rename(Common_Name = 'Common Name')
+  rename(Common_Name = 'Common.Name')
 TreeRegen <- TreeRegen |> 
-  rename(Latin_Name = 'Latin Name')
+  rename(Latin_Name = 'Latin.Name')
 
 #list all tree species names by common and Latin name, removes NA values
 Trees <- TreeRegen |> 
@@ -99,6 +101,24 @@ View(NativeSeedlings)
 
 View(InvasivePlant)
 
+invasive_presence3 = c() 
+plot_list <- sort(unique(InvasivePlant$Plot))
+year_list <-sort(unique(InvasivePlant$Year))
+for (plot_num in plot_list) {
+  for (year_num in year_list) {
+    plot_year_data <- InvasivePlant[InvasivePlant$Plot==plot_num & InvasivePlant$Year == year_num,]
+    if (nrow(plot_year_data)== 0) {next}
+    if (any(plot_year_data[c("AccessPoint", "WalktoPlot", "InsidePlot")] == "Present", na.rm = TRUE)){
+      invasive_presence3[paste(year_num, plot_num, sep = '_')] = "Present"
+    } else {
+      invasive_presence3[paste(year_num, plot_num, sep = '_')] = "Absent"  
+    }
+  }}
+
+invasives <- data.table::rbindlist(invasive_presence3)
+
+
+
 ##TA wrote this; unsure if it works 
 invasive_presence2 <-  InvasivePlant |> 
   mutate(invs_pr = case_when(if_any(AccessPoint == "Present",
@@ -108,10 +128,18 @@ invasive_presence2 <-  InvasivePlant |>
            distinct(Plot, Date, .keep_all = T)
 
 ## use this for clean dataset; returns column with invasive presences where TRUE = Present, FALSE = Absent
-invasive_presence3 <- InvasivePlant |> 
+invasive_presence <- InvasivePlant |> 
   group_by(Plot, Year) |> 
     summarise(invs_pr = any(if_any(c(AccessPoint, WalktoPlot, InsidePlot), ~ .x == "Present"), na.rm = TRUE)) |>
       ungroup()
+
+
+## decline index change from character to numeric
+
+DeclineIndex_clean <- DeclineIndex |> 
+  dplyr::select(Year, Plot, `Decline Index Average`) |> 
+  mutate(Plot = as.numeric(Plot),
+         Year = as.numeric(Year))
 
 ##column returns sum of Diameter of debris 
 
