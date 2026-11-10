@@ -54,7 +54,6 @@ match_plot <- woody_plots |>
 match_plot |> 
   count(Year)
 
-View(TreeRegen)
 
 #rename column name 
 
@@ -67,7 +66,6 @@ TreeRegen <- TreeRegen |>
 Trees <- TreeRegen |> 
   distinct(Common_Name, Latin_Name) |>
   na.omit()
-View(Trees)
 
 #determined native status of trees returned by the list using The Tree Atlas and compiled into new dataset: TreeSpecies_data 
 
@@ -81,7 +79,6 @@ select(TreeSpecies_ID, Native)
 #add native status to regeneration data by matching species ID
 TreeRegenStatus <- TreeRegen |> 
 left_join(NativeStatus, by = "TreeSpecies_ID")
-View(TreeRegenStatus)
 
 #multiple NA values present, return dead and unknown trees
 
@@ -95,37 +92,33 @@ NativeSeedlings <- TreeRegenStatus |>
   summarise(NativeSeedlings = sum(Total_Seedlings)) |> 
   ungroup()
 
-View(NativeSeedlings)
-
 #determine plots with invasive species and match access point with plots
 
-View(InvasivePlant)
-
-invasive_presence3 = c() 
-plot_list <- sort(unique(InvasivePlant$Plot))
-year_list <-sort(unique(InvasivePlant$Year))
-for (plot_num in plot_list) {
-  for (year_num in year_list) {
-    plot_year_data <- InvasivePlant[InvasivePlant$Plot==plot_num & InvasivePlant$Year == year_num,]
-    if (nrow(plot_year_data)== 0) {next}
-    if (any(plot_year_data[c("AccessPoint", "WalktoPlot", "InsidePlot")] == "Present", na.rm = TRUE)){
-      invasive_presence3[paste(year_num, plot_num, sep = '_')] = "Present"
-    } else {
-      invasive_presence3[paste(year_num, plot_num, sep = '_')] = "Absent"  
-    }
-  }}
+#invasive_presence3 = c() 
+#plot_list <- sort(unique(InvasivePlant$Plot))
+#year_list <-sort(unique(InvasivePlant$Year))
+#for (plot_num in plot_list) {
+  #for (year_num in year_list) {
+    #plot_year_data <- InvasivePlant[InvasivePlant$Plot==plot_num & InvasivePlant$Year == year_num,]
+    #if (nrow(plot_year_data)== 0) {next}
+    #if (any(plot_year_data[c("AccessPoint", "WalktoPlot", "InsidePlot")] == "Present", na.rm = TRUE)){
+      #invasive_presence3[paste(year_num, plot_num, sep = '_')] = "Present"
+    #} else {
+      #invasive_presence3[paste(year_num, plot_num, sep = '_')] = "Absent"  
+    #}
+  #}}
 
 invasives <- data.table::rbindlist(invasive_presence3)
 
 
 
 ##TA wrote this; unsure if it works 
-invasive_presence2 <-  InvasivePlant |> 
-  mutate(invs_pr = case_when(if_any(AccessPoint == "Present",
-                     WalktoPlot == "Present",
-                     InsidePlot == "Present") ~ 1,
-                     Observations == 	"No invasive species observed at access, along trail or in plot" ~ 0)) |> 
-           distinct(Plot, Date, .keep_all = T)
+#invasive_presence2 <-  InvasivePlant |> 
+  #mutate(invs_pr = case_when(if_any(AccessPoint == "Present",
+                     #WalktoPlot == "Present",
+                     #InsidePlot == "Present") ~ 1,
+                     #Observations == 	"No invasive species observed at access, along trail or in plot" ~ 0)) |> 
+           #distinct(Plot, Date, .keep_all = T)
 
 ## use this for clean dataset; returns column with invasive presences where TRUE = Present, FALSE = Absent
 invasive_presence <- InvasivePlant |> 
