@@ -108,7 +108,7 @@ NativeSeedlings <- TreeRegenStatus |>
     #}
   #}}
 
-invasives <- data.table::rbindlist(invasive_presence3)
+#invasives <- data.table::rbindlist(invasive_presence3)
 
 
 
