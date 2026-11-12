@@ -52,6 +52,7 @@ github.com/BIOL4110/BIOL_4110_0201_F26--_5-/tree/main/data/raw
 "ggplot2"
 "broom"
 "tidyverse" 
+"data.table"
 
 
 
