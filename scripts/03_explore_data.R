@@ -39,11 +39,6 @@ InvasivePlant_plots <- InvasivePlant |>
 DeclineIndex_plots <- DeclineIndex |> 
   distinct(Plot, Year)
 
-#coerce Year column to only return numeric values
-DeclineIndex_plots <- DeclineIndex_plots |> 
-  mutate(Plot = as.numeric(Plot),
-    Year = as.numeric(Year))
-
 #find matching plots and years across datasets
 
 match_plot <- woody_plots |> 
@@ -54,7 +49,7 @@ match_plot <- woody_plots |>
 match_plot |> 
   count(Year)
 
-
+##Wanted t0 determine what tree species we were working with
 #rename column name 
 
 TreeRegen <- TreeRegen |> 
@@ -68,7 +63,6 @@ Trees <- TreeRegen |>
   na.omit()
 
 #determined native status of trees returned by the list using The Tree Atlas and compiled into new dataset: TreeSpecies_data 
-
 View(TreeSpecies_data)
 
 #select Species ID and Native status
@@ -82,49 +76,22 @@ left_join(NativeStatus, by = "TreeSpecies_ID")
 
 #multiple NA values present, return dead and unknown trees
 
-
 #calculate total seedling abundance
 #sum native seedlings for each plot in each year
 
 NativeSeedlings <- TreeRegenStatus |> 
   filter(Native == "YES") |> 
   group_by(Plot, Year) |> 
-  summarise(NativeSeedlings = sum(Total_Seedlings)) |> 
-  ungroup()
+  summarise(NativeSeedlings = sum(Total_Seedlings), .groups = "drops") 
 
 #determine plots with invasive species and match access point with plots
-
-#invasive_presence3 = c() 
-#plot_list <- sort(unique(InvasivePlant$Plot))
-#year_list <-sort(unique(InvasivePlant$Year))
-#for (plot_num in plot_list) {
-  #for (year_num in year_list) {
-    #plot_year_data <- InvasivePlant[InvasivePlant$Plot==plot_num & InvasivePlant$Year == year_num,]
-    #if (nrow(plot_year_data)== 0) {next}
-    #if (any(plot_year_data[c("AccessPoint", "WalktoPlot", "InsidePlot")] == "Present", na.rm = TRUE)){
-      #invasive_presence3[paste(year_num, plot_num, sep = '_')] = "Present"
-    #} else {
-      #invasive_presence3[paste(year_num, plot_num, sep = '_')] = "Absent"  
-    #}
-  #}}
-
-#invasives <- data.table::rbindlist(invasive_presence3)
-
-
-
-##TA wrote this; unsure if it works 
-#invasive_presence2 <-  InvasivePlant |> 
-  #mutate(invs_pr = case_when(if_any(AccessPoint == "Present",
-                     #WalktoPlot == "Present",
-                     #InsidePlot == "Present") ~ 1,
-                     #Observations == 	"No invasive species observed at access, along trail or in plot" ~ 0)) |> 
-           #distinct(Plot, Date, .keep_all = T)
 
 ## use this for clean dataset; returns column with invasive presences where TRUE = Present, FALSE = Absent
 invasive_presence <- InvasivePlant |> 
   group_by(Plot, Year) |> 
-    summarise(invs_pr = any(if_any(c(AccessPoint, WalktoPlot, InsidePlot), ~ .x == "Present"), na.rm = TRUE)) |>
-      ungroup()
+  summarise(invs_pr = any(if_any(
+    c(AccessPoint, WalktoPlot, InsidePlot), ~ .x == "Present"
+  ), na.rm = TRUE), .groups = "drop")
 
 
 ## decline index change from character to numeric
@@ -133,6 +100,15 @@ DeclineIndex_clean <- DeclineIndex |>
   dplyr::select(Year, Plot, `Decline Index Average`) |> 
   mutate(Plot = as.numeric(Plot),
          Year = as.numeric(Year))
+
+##clean final dataset
+
+OFBN_dataclean <- NativeSeedlings |> 
+  full_join(DeclineIndex_clean) |> 
+  full_join(invasive_presence) |> 
+  full_join(CWD_sum) 
+OFBN_dataclean  
+
 
 ##column returns sum of Diameter of debris 
 
