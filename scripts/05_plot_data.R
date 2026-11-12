@@ -3,6 +3,8 @@
 
 library(tidyverse)
 library(broom)
+library(ggplot2)
+
 
 #create a plot for each hypothesis
 
