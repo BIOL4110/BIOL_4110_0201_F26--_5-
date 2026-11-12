@@ -101,14 +101,6 @@ DeclineIndex_clean <- DeclineIndex |>
   mutate(Plot = as.numeric(Plot),
          Year = as.numeric(Year))
 
-##clean final dataset
-
-OFBN_dataclean <- NativeSeedlings |> 
-  full_join(DeclineIndex_clean) |> 
-  full_join(invasive_presence) |> 
-  full_join(CWD_sum) 
-OFBN_dataclean  
-
 
 ##column returns sum of Diameter of debris 
 
@@ -117,3 +109,12 @@ CWD_sum <- WoodyDebris |>
   summarise(CWD_sum = sum(`Diameter Debris (cm)`)) |> 
   na.omit() |> 
   ungroup()
+
+
+##clean final dataset
+
+OFBN_dataclean <- NativeSeedlings |> 
+  full_join(DeclineIndex_clean) |> 
+  full_join(invasive_presence) |> 
+  full_join(CWD_sum) 
+OFBN_dataclean  
