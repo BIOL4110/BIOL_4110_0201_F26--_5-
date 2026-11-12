@@ -24,8 +24,7 @@ prediction_debris |>
   geom_line(aes(y = .fitted), color = "darkgreen") +
   labs(
     x = "Mean woody debris diameter (cm)",
-    y = "Native seedling count"
-  ) +
+    y = "Native seedling count") +
   theme_grey()
 
   ### FOREST DECLINE AND NATIVE SEEDLINGS ###
@@ -47,6 +46,5 @@ prediction_decline |>
   geom_line(aes(y = .fitted), color = "darkgreen") +
   labs(
     x = "Average decline index",
-    y = "Native seedling count"
-  ) +
+    y = "Native seedling count") +
   theme_grey()
