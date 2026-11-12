@@ -18,6 +18,7 @@ Files used:
 - OFBN_TreeRegeneration_data.csv
 - OFBN_DeclineIndex.csv
 - OFBN_Invasiveplant_data.csv
+- OFBN_TreeSpecies_data.csv
 
 #Data Licence#
 
@@ -32,17 +33,15 @@ Visit github repository:
 [link](https://github.com/BIOL4110/BIOL_4110_0201_F26--_5-/tree/main/data/raw)
 github.com/BIOL4110/BIOL_4110_0201_F26--_5-/tree/main/data/raw 
 
-[if data is too big to put into github we need to include steps for another way to obtain it]
-
 #Order of Scrips#
 
 1. 01_download_data.R
-2. 02_
-3. 03_
-4. 04_
-5. 05_
+2. 02_clean_data.R
+3. 03_explore_data.R
+4. 04_join_data.R
+5. 05_plot_data.R
+6. data_dictionary.R
 
-[add clarification steps if needed]
 
 #Required R packages#
 
@@ -51,6 +50,8 @@ github.com/BIOL4110/BIOL_4110_0201_F26--_5-/tree/main/data/raw
 "readr"
 "dplyr"
 "ggplot2"
+"broom"
+"tidyverse" 
 
 
 
