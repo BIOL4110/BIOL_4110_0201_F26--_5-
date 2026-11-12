@@ -3,7 +3,7 @@ Group 5 projects
 
 #Project Overview#
 
-[research question, hypotheses, breif description of project]
+This project will investigate the influence of invasive plants, forest decline, and woody debris on native tree seedling abundance in Ontario Forests. 
 
 This project uses Ontario Forest Biomonitoring Network data from 2008 and 2014.
 
