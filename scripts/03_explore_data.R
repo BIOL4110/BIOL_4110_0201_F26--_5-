@@ -44,6 +44,8 @@ DeclineIndex_plots <- DeclineIndex_plots |>
   mutate(Plot = as.numeric(Plot),
          Year = as.numeric(Year))
 
+glimpse(DeclineIndex_plots)
+
 #find matching plots and years across datasets
 
 match_plot <- woody_plots |> 
@@ -90,7 +92,7 @@ NativeSeedlings <- TreeRegenStatus |>
 
 #determine plots with invasive species and match access point with plots
 
-## use this for clean dataset; returns column with invasive presences where TRUE = Present, FALSE = Absent
+## returns column with invasive presences where TRUE = Present, FALSE = Absent
 invasive_presence <- InvasivePlant |> 
   group_by(Plot, Year) |> 
   summarise(invs_pr = any(if_any(
@@ -98,6 +100,15 @@ invasive_presence <- InvasivePlant |>
   ), na.rm = TRUE), .groups = "drop") |>
   ungroup()
 
+##use this instead if you are only interested in observations Inside plot
+##TA had originally suggested AccessPoint, WalktoPlot and Inside plot but this would change our results
+## returns column with invasive presences where TRUE = Present, FALSE = Absent
+invasive_plot <- InvasivePlant |> 
+  group_by(Plot, Year) |> 
+  summarise(invs_pr = case_when(
+    any(InsidePlot == "Present", na.rm = TRUE) ~ TRUE,
+    all(InsidePlot == "Absent", na.rm = TRUE) ~ FALSE,
+    TRUE ~ NA), .groups = "drop")
 
 ## decline index change from character to numeric
 
@@ -114,6 +125,7 @@ CWD_sum <- WoodyDebris |>
   na.omit() 
 
 #merge into one complete clean dataset
+#if using only inside plot observations change "invasive_presence" to "invasive_plot"
 OFBN_dataclean <- NativeSeedlings |> 
 left_join(DeclineIndex_clean, by = c("Plot", "Year")) |> 
 left_join(invasive_presence, by = c("Plot", "Year")) |> 
