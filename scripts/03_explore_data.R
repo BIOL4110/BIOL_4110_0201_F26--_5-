@@ -9,7 +9,6 @@
 library(here)
 library(readr)
 library(dplyr)
-library(data.table)
 
 # filter raw datasets to only include entries from 2008 and 2014
 
@@ -40,6 +39,7 @@ DeclineIndex_plots <- DeclineIndex |>
   distinct(Plot, Year)
 
 #coerce Year column to only return numeric values
+
 DeclineIndex_plots <- DeclineIndex_plots |> 
   mutate(Plot = as.numeric(Plot),
          Year = as.numeric(Year))
@@ -58,9 +58,8 @@ match_plot |>
 #rename column name 
 
 TreeRegen <- TreeRegen |> 
-  rename(Common_Name = 'Common.Name')
-TreeRegen <- TreeRegen |> 
-  rename(Latin_Name = 'Latin.Name')
+  rename(Common_Name = 'Common Name',
+        Latin_Name = 'Latin Name')
 
 #list all tree species names by common and Latin name, removes NA values
 Trees <- TreeRegen |> 
@@ -73,7 +72,6 @@ View(TreeSpecies_data)
 #select Species ID and Native status
 NativeStatus <- TreeSpecies_data |> 
 select(TreeSpecies_ID, Native)  
-  #na.omit()
 
 #add native status to regeneration data by matching species ID
 TreeRegenStatus <- TreeRegen |> 
@@ -113,5 +111,12 @@ DeclineIndex_clean <- DeclineIndex |>
 CWD_sum <- WoodyDebris |> 
   group_by(Plot, Year) |> 
   summarise(CWD_sum = sum(`Diameter Debris (cm)`)) |> 
-  na.omit() |> 
-  ungroup()
+  na.omit() 
+
+#merge into one complete clean dataset
+OFBN_dataclean <- NativeSeedlings |> 
+left_join(DeclineIndex_clean, by = c("Plot", "Year")) |> 
+left_join(invasive_presence, by = c("Plot", "Year")) |> 
+left_join(CWD_sum, by = c("Plot", "Year")) 
+OFBN_dataclean  
+
