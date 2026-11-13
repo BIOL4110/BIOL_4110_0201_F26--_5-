@@ -39,6 +39,11 @@ InvasivePlant_plots <- InvasivePlant |>
 DeclineIndex_plots <- DeclineIndex |> 
   distinct(Plot, Year)
 
+#coerce Year column to only return numeric values
+DeclineIndex_plots <- DeclineIndex_plots |> 
+  mutate(Plot = as.numeric(Plot),
+         Year = as.numeric(Year))
+
 #find matching plots and years across datasets
 
 match_plot <- woody_plots |> 
@@ -76,13 +81,14 @@ left_join(NativeStatus, by = "TreeSpecies_ID")
 
 #multiple NA values present, return dead and unknown trees
 
+
 #calculate total seedling abundance
 #sum native seedlings for each plot in each year
 
 NativeSeedlings <- TreeRegenStatus |> 
   filter(Native == "YES") |> 
   group_by(Plot, Year) |> 
-  summarise(NativeSeedlings = sum(Total_Seedlings), .groups = "drops") 
+  summarise(NativeSeedlings = sum(Total_Seedlings), .groups = "drop") 
 
 #determine plots with invasive species and match access point with plots
 
@@ -91,7 +97,8 @@ invasive_presence <- InvasivePlant |>
   group_by(Plot, Year) |> 
   summarise(invs_pr = any(if_any(
     c(AccessPoint, WalktoPlot, InsidePlot), ~ .x == "Present"
-  ), na.rm = TRUE), .groups = "drop")
+  ), na.rm = TRUE), .groups = "drop") |>
+  ungroup()
 
 
 ## decline index change from character to numeric
@@ -101,7 +108,6 @@ DeclineIndex_clean <- DeclineIndex |>
   mutate(Plot = as.numeric(Plot),
          Year = as.numeric(Year))
 
-
 ##column returns sum of Diameter of debris 
 
 CWD_sum <- WoodyDebris |> 
@@ -109,12 +115,3 @@ CWD_sum <- WoodyDebris |>
   summarise(CWD_sum = sum(`Diameter Debris (cm)`)) |> 
   na.omit() |> 
   ungroup()
-
-
-##clean final dataset
-
-OFBN_dataclean <- NativeSeedlings |> 
-  full_join(DeclineIndex_clean) |> 
-  full_join(invasive_presence) |> 
-  full_join(CWD_sum) 
-OFBN_dataclean  
