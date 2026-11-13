@@ -103,12 +103,12 @@ invasive_presence <- InvasivePlant |>
 ##use this instead if you are only interested in observations Inside plot
 ##TA had originally suggested AccessPoint, WalktoPlot and Inside plot but this would change our results
 ## returns column with invasive presences where TRUE = Present, FALSE = Absent
-invasive_plot <- InvasivePlant |> 
-  group_by(Plot, Year) |> 
-  summarise(invs_pr = case_when(
-    any(InsidePlot == "Present", na.rm = TRUE) ~ TRUE,
-    all(InsidePlot == "Absent", na.rm = TRUE) ~ FALSE,
-    TRUE ~ NA), .groups = "drop")
+#invasive_plot <- InvasivePlant |> 
+  #group_by(Plot, Year) |> 
+  #summarise(invs_pr = case_when(
+    #any(InsidePlot == "Present", na.rm = TRUE) ~ TRUE,
+    #all(InsidePlot == "Absent", na.rm = TRUE) ~ FALSE,
+    #TRUE ~ NA), .groups = "drop")
 
 ## decline index change from character to numeric
 
