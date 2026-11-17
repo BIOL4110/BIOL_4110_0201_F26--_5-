@@ -22,7 +22,9 @@ InvasivePlant <- InvasivePlant_data |>
   filter(Year %in% c(2008, 2014))
 
 DeclineIndex <- DeclineIndex_data |> 
-  filter(Year %in% c(2008, 2014))
+  filter(Year %in% c(2008, 2014)) |> 
+  mutate(Plot = as.numeric(Plot),
+         Year = as.numeric(Year))
 
 #remove repeated plot - year entries
 
@@ -38,14 +40,6 @@ InvasivePlant_plots <- InvasivePlant |>
 DeclineIndex_plots <- DeclineIndex |> 
   distinct(Plot, Year)
 
-#coerce Year column to only return numeric values
-
-DeclineIndex_plots <- DeclineIndex_plots |> 
-  mutate(Plot = as.numeric(Plot),
-         Year = as.numeric(Year))
-
-glimpse(DeclineIndex_plots)
-
 #find matching plots and years across datasets
 
 match_plot <- woody_plots |> 
@@ -56,7 +50,7 @@ match_plot <- woody_plots |>
 match_plot |> 
   count(Year)
 
-##Wanted t0 determine what tree species we were working with
+##Wanted to determine what tree species we were working with
 #rename column name 
 
 TreeRegen <- TreeRegen |> 
@@ -97,36 +91,36 @@ invasive_presence <- InvasivePlant |>
   group_by(Plot, Year) |> 
   summarise(invs_pr = any(if_any(
     c(AccessPoint, WalktoPlot, InsidePlot), ~ .x == "Present"
-  ), na.rm = TRUE), .groups = "drop") |>
-  ungroup()
+  ), na.rm = TRUE), .groups = "drop") 
 
 ##use this instead if you are only interested in observations Inside plot
-##TA had originally suggested AccessPoint, WalktoPlot and Inside plot but this would change our results
+##TA had originally suggested AccessPoint, WalktoPlot, and Inside plot but this would change our results
 ## returns column with invasive presences where TRUE = Present, FALSE = Absent
 #invasive_plot <- InvasivePlant |> 
   #group_by(Plot, Year) |> 
-  #summarise(invs_pr = case_when(
-    #any(InsidePlot == "Present", na.rm = TRUE) ~ TRUE,
-    #all(InsidePlot == "Absent", na.rm = TRUE) ~ FALSE,
-    #TRUE ~ NA), .groups = "drop")
+  #summarise(invs_pr = any(InsidePlot == "Present", na.rm = TRUE) ~ TRUE, 
+    #.groups = "drop")
 
 ## decline index change from character to numeric
 
 DeclineIndex_clean <- DeclineIndex |> 
   dplyr::select(Year, Plot, `Decline Index Average`) |> 
   mutate(Plot = as.numeric(Plot),
-         Year = as.numeric(Year))
+         Year = as.numeric(Year)) |> 
+  filter(Plot != "2")
 
 ##column returns sum of Diameter of debris 
 
 CWD_sum <- WoodyDebris |> 
   group_by(Plot, Year) |> 
-  summarise(CWD_sum = sum(`Diameter Debris (cm)`)) |> 
-  na.omit() 
+  summarise(CWD_sum = sum(`Diameter Debris (cm)`, na.rm = TRUE),
+            .groups = "drop") |> 
+  filter(Plot != "2")
 
 #merge into one complete clean dataset
 #if using only inside plot observations change "invasive_presence" to "invasive_plot"
-OFBN_dataclean <- NativeSeedlings |> 
+OFBN_dataclean <- match_plot |> 
+left_join(NativeSeedlings, by = c("Plot", "Year")) |> 
 left_join(DeclineIndex_clean, by = c("Plot", "Year")) |> 
 left_join(invasive_presence, by = c("Plot", "Year")) |> 
 left_join(CWD_sum, by = c("Plot", "Year")) 
