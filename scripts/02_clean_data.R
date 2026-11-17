@@ -59,15 +59,11 @@ DeclineIndex_clean <- DeclineIndex_data |>
 View(DeclineIndex_clean)
 
 ##column returns sum of Diameter of debris 
-CWD_sum <- Woodydebris_data |>
-  filter(Year %in% c(2008, 2014)) |>
-  mutate(Year = as.integer(Year), Plot = trimws(as.character(Plot))) |>
-  group_by(Year, Plot) |>
-  summarise(
-    CWD_sum = sum(`Diameter Debris (cm)`),
-    .groups = "drop" ) |> 
-  na.omit()
 
+CWD_sum <- WoodyDebris |> 
+  group_by(Plot, Year) |> 
+  summarise(CWD_sum = sum(`Diameter Debris (cm)`, na.rm =  TRUE),
+            .groups = "drop")
 
 View(CWD_sum)
   
