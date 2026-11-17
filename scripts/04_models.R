@@ -40,6 +40,7 @@ glm_model_CWD <- glm(NativeSeedlings ~ CWD_sum, data = OFBN_dataclean, na.action
 
 
 summary(glm_model_CWD)
+
 check_model(glm_model_CWD)
 
 
@@ -64,9 +65,9 @@ AIC(glm_model_invs_pr, glm_model_DIA, glm_model_CWD, model_Invasive_DIA, model_I
 
 
 ## Checks number of observations
-nobs(glm_model1)
-nobs(glm_model2)
-nobs(glm_model3)
+nobs(glm_model_CWD)
+nobs(glm_model_DIA)
+nobs(glm_model_invs_pr)
 nobs(model_Invasive_DIA)
 nobs(model_Invasive_DIA_CWD)
 nobs(model_Invasive_CWD)
