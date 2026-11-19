@@ -87,19 +87,21 @@ NativeSeedlings <- TreeRegenStatus |>
 #determine plots with invasive species and match access point with plots
 
 ## returns column with invasive presences where TRUE = Present, FALSE = Absent
-invasive_presence <- InvasivePlant |> 
-  group_by(Plot, Year) |> 
-  summarise(invs_pr = any(if_any(
-    c(AccessPoint, WalktoPlot, InsidePlot), ~ .x == "Present"
-  ), na.rm = TRUE), .groups = "drop") 
+#invasive_presence <- InvasivePlant |> 
+ # group_by(Plot, Year) |> 
+  #summarise(invs_pr = any(if_any(
+   # c(AccessPoint, WalktoPlot, InsidePlot), ~ .x == "Present"
+  #), na.rm = TRUE), .groups = "drop") 
 
 ##use this instead if you are only interested in observations Inside plot
 ##TA had originally suggested AccessPoint, WalktoPlot, and Inside plot but this would change our results
 ## returns column with invasive presences where TRUE = Present, FALSE = Absent
-#invasive_plot <- InvasivePlant |> 
-  #group_by(Plot, Year) |> 
-  #summarise(invs_pr = any(InsidePlot == "Present", na.rm = TRUE) ~ TRUE, 
-    #.groups = "drop")
+invasive_plot <- InvasivePlant |> 
+  group_by(Plot, Year) |> 
+  summarise(invs_in_plot = any(InsidePlot == "Present", na.rm = TRUE) == TRUE, 
+    .groups = "drop")
+
+View(invasive_plot)
 
 ## decline index change from character to numeric
 
@@ -109,20 +111,35 @@ DeclineIndex_clean <- DeclineIndex |>
          Year = as.numeric(Year)) |> 
   filter(Plot != "2")
 
-##column returns sum of Diameter of debris 
 
+## column returns invasice presence in walk to plot
+invasive_walk <- InvasivePlant |> 
+  group_by(Plot, Year) |> 
+  summarise(invs_walk = any(WalktoPlot == "Present", na.rm = TRUE) == TRUE, 
+            .groups = "drop")
+
+##column returns sum of Diameter of debris 
 CWD_sum <- WoodyDebris |> 
   group_by(Plot, Year) |> 
   summarise(CWD_sum = sum(`Diameter Debris (cm)`, na.rm = TRUE),
             .groups = "drop") |> 
   filter(Plot != "2")
 
+## Standardize data
+
+match_plot$Plot <- as.character(match_plot$Plot)
+NativeSeedlings$Plot <- as.character(NativeSeedlings$Plot)
+DeclineIndex_clean$Plot <- as.character(DeclineIndex_clean$Plot)
+invasive_plot$Plot <- as.character(invasive_plot$Plot)
+CWD_sum$Plot <- as.character(CWD_sum$Plot)
+invasive_walk$Plot <- as.character(invasive_walk$Plot)
+
 #merge into one complete clean dataset
 #if using only inside plot observations change "invasive_presence" to "invasive_plot"
 OFBN_dataclean <- match_plot |> 
 left_join(NativeSeedlings, by = c("Plot", "Year")) |> 
 left_join(DeclineIndex_clean, by = c("Plot", "Year")) |> 
-left_join(invasive_presence, by = c("Plot", "Year")) |> 
-left_join(CWD_sum, by = c("Plot", "Year")) 
-OFBN_dataclean  
-
+left_join(CWD_sum, by = c("Plot", "Year")) |> 
+  left_join(invasive_walk, by = c("Plot", "Year")) |> 
+left_join(invasive_plot, by = c("Plot", "Year"))
+View(OFBN_dataclean)
