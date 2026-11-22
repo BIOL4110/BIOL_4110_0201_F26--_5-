@@ -9,7 +9,7 @@ Species identified as native were included in the abundance calculations
 
 Dead or decomposing trees which were not identifiable were excluded from calculations
 
-If you'll notice, the source dataset TreeRegeneration only contained native species, thus unnecessary to confirm native status. For our purposes, sampling dropping NA values would be sufficient
+If you'll notice, the source dataset TreeRegeneration only contained native species, thus unnecessary to confirm native status. For our purposes, simply dropping NA values would be sufficient
 
 ## Invasive Presence
 
@@ -19,7 +19,7 @@ TRUE = at least 1 invasive species was recorded
 
 FALSE = no invasive species were recorded present
 
-If no invasive species were detected across all three sampled areas (AccessPoint, WalktoPlot, InsidePlot), the researchers chose to add the comment: "No invasive species observed at access, along trail or in plot", in the notes instead of filling in absent in all three rows. As such, NA = absent or FALSE
+If no invasive species were detected across all three sampled areas (AccessPoint, WalktoPlot, InsidePlot), the researchers chose to record this as a comment: "No invasive species observed at access, along trail or in plot", in the notes instead of filling in "absent" in all three rows. As such, NA = absent or FALSE
 
 Presence was determined using any() so that a plot was classified as present if at least 1 invasive species was present either InsidePlot (invs_in_plot) or on WalktoPlot (invs_walk)
 
@@ -27,7 +27,7 @@ Presence was determined using any() so that a plot was classified as present if 
 
 Coarse woody debris (CWD) was calculated by summing the diameter debris (cm) in each plot-year combination. 
 
-If no diameter debris was observed in a plot, the data was stored as: "No debris recorded". NA was thus calculated as 0
+If no diameter debris was observed in a plot, the data was stored as the comment: "No debris recorded". NA was thus calculated as 0
 
 ## Decline Index average
 
