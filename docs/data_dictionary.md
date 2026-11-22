@@ -1,10 +1,14 @@
 ## Data dictionary
 
 The data was collected at individual plots across two sampling years: 2008 and 2014
+
 Some plots were sampled in both years while others were only sampled in one year
+
 Only plot-year combinations with observations across all 4 source datasets (WoodyDebris, DeclineIndex, InvasivePlant, TreeRegeneration) were kept
+
 For this reason, Plot2 was dropped due to missing Diameter Debris (cm) values.
-*The final dataset contains 101 distinct plots from 143 plot-year observations* 
+
+# The final dataset contains 101 distinct plots from 143 plot-year observations
 
 ## Variables
 
