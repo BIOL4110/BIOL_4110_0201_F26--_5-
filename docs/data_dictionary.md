@@ -8,7 +8,7 @@ Only plot-year combinations with observations across all 4 source datasets (Wood
 
 For this reason, Plot2 was dropped due to missing Diameter Debris (cm) values.
 
-# The final dataset contains 101 distinct plots from 143 plot-year observations
+#### The final dataset contains 101 distinct plots from 143 plot-year observations
 
 ## Variables
 
