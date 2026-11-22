@@ -9,7 +9,7 @@ For this reason, Plot2 was dropped due to missing Diameter Debris (cm) values.
 ## Variables
 
 | Variable | Definition | Units | 
-| --- | --- | | --- |
+| --- | --- | --- |
 | Plot | Unique plot number of plot sampled | Character |
 | Year | Year of sampling | 2008, 2014 |
 | NativeSeedlings | Total abundance of native seedlings for each plot year combination  | Number of seedlings |
