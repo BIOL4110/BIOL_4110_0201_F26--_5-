@@ -3,7 +3,7 @@
 ## Native seedling abundance
 Native seedling abundance represents the total number of native tree seedlings within each plot-year combination.
 
-Native status was assigned using [Ontario Tree Atlas]https://www.ontario.ca/page/tree-atlas#list-native-trees-ontario
+Native status was assigned using https://www.ontario.ca/page/tree-atlas#list-native-trees-ontario
 
 Species identified as native were included in the abundance calculations
 
