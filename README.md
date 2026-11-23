@@ -49,6 +49,8 @@ For more information view: https://rstudio.github.io/renv/articles/renv.html
 The renv.lock file records package names and versions used in this project. 
 To recreate our project environment, open BIOL_4110_Group_5_Project.Rproj and run: renv::restore()
 
+Package citations can be found in docs/package_citations.bib
+
 "broom_1.0.13"
 "DHARMa_0.5.1"
 "dplyr_1.2.1"
