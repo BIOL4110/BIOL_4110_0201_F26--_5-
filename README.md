@@ -43,6 +43,12 @@ https://github.com/BIOL4110/BIOL_4110_0201_F26--_5-/tree/main/data/raw
 
 ### Required R packages and versions
 
+This project uses the R package renv to manage packages and ensure reproducibility. 
+For more information view: https://rstudio.github.io/renv/articles/renv.html
+
+The renv.lock file records package names and versions used in this project. 
+To recreate our project environment, open BIOL_4110_Group_5_Project.Rproj and run: renv::restore()
+
 "broom_1.0.13"
 "DHARMa_0.5.1"
 "dplyr_1.2.1"
