@@ -9,7 +9,7 @@ library(ggplot2)
 #create a plot for each hypothesis
 
 #plot 1
-ggplot(glm_model_invs_pr, aes(x = factor(invs_pr), y = NativeSeedlings,fill=factor(invs_pr))) +
+ggplot(OFBN_dataclean, aes(x = factor(invs_in_plot), y = NativeSeedlings,fill=factor(invs_in_plot))) +
   geom_boxplot(color = "black") +
   labs(x = "Invasive Plant Presence",
     y = "Native Seedling Abundance",
@@ -42,4 +42,29 @@ ggplot(glm_model_DIA,aes(x=`Decline Index Average`, y=NativeSeedlings))+
 
 
 
-
+  install.packages("visreg")
+  library(visreg)
+  
+  OFBN_dataclean$invs_in_plot <- factor(
+    OFBN_dataclean$invs_in_plot,
+    levels = c(0, 1),
+    labels = c("Absent", "Present")
+  )
+  
+  
+  glmm_invs_plot <- glmmTMB(
+    NativeSeedlings ~ invs_in_plot + Year + (1|Plot),
+    data = OFBN_dataclean,
+    family = Gamma(link = "log")
+  )
+  
+  
+  visreg(glmm_invs_plot, "invs_in_plot",
+         scale = "response",
+         gg = TRUE)
+  
+  
+  visreg(glmm_DIA, "Decline Index Average",
+         scale = "response",
+         gg = TRUE)
+  

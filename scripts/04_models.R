@@ -64,3 +64,28 @@ glmm_model_CWD_DIA <- glmmTMB(NativeSeedlings ~ CWD_sum + `Decline Index Average
 
 AIC(glmm_invs_plot, glmm_invs_walk, glmm_DIA, glmm_CWD, glmm_year, glmm_model_Invasive_CWD, glmm_model_Invasive_DIA, glmm_model_Invasive_DIA_CWD, glmm_model_CWD_DIA)
 
+install.packages("visreg")
+library(visreg)
+
+OFBN_dataclean$invs_in_plot <- factor(
+  OFBN_dataclean$invs_in_plot,
+  levels = c(0, 1),
+  labels = c("Absent", "Present")
+)
+
+
+glmm_invs_plot <- glmmTMB(
+  NativeSeedlings ~ invs_in_plot + Year + (1|Plot),
+  data = OFBN_dataclean,
+  family = Gamma(link = "log")
+)
+
+
+visreg(glmm_invs_plot, "invs_in_plot",
+       scale = "response",
+       gg = TRUE)
+
+
+visreg(glmm_DIA, "Decline Index Average",
+       scale = "response",
+       gg = TRUE)
