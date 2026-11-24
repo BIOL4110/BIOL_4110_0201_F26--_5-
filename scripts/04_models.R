@@ -2,9 +2,9 @@
 library(ggplot2)
 library(dplyr)
 library(performance)
-install.packages("DHARMa")
+# install.packages("DHARMa")
 library(DHARMa)
-
+library(glmmTMB)
 
 #################################Invasive vs Native Seedling Abundance Model ##########################################################
 
@@ -27,7 +27,7 @@ summary(glmm_DIA)
 
 ######################################### Native vs CWD ###############################################################################
 
-glmm_CWD <- glmmTMB(NativeSeedlings ~ CWD_sum + Year + Year + (1|Plot), data = OFBN_dataclean, family = Gamma(link = "log"))
+glmm_CWD <- glmmTMB(NativeSeedlings ~ CWD_sum + Year + (1|Plot), data = OFBN_dataclean, family = Gamma(link = "log"))
 
 summary(glmm_CWD)
 
@@ -50,7 +50,7 @@ glmm_model_Invasive_DIA <- glmmTMB(NativeSeedlings ~ invs_in_plot + `Decline Ind
 
 glmm_model_Invasive_DIA_CWD <- glmmTMB(NativeSeedlings ~ invs_in_plot + `Decline Index Average` + CWD_sum + Year + (1|Plot), data = OFBN_dataclean, family = Gamma(link = "log"))
 
-glmm_model_CWD_DIA <- glmmTMB(NativeSeedlings ~ CWD_sum + `Decline Index Average` + Year + (Plot|1), data = OFBN_dataclean, family = Gamma(link = "log"))
+glmm_model_CWD_DIA <- glmmTMB(NativeSeedlings ~ CWD_sum + `Decline Index Average` + Year + (1|Plot), data = OFBN_dataclean, family = Gamma(link = "log"))
 
 # check_model(glmm_model_Invasive_CWD)
 # check_model(glmm_model_Invasive_DIA)
