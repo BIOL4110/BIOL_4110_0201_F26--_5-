@@ -108,7 +108,8 @@ View(invasive_plot)
 ## decline index change from character to numeric
 
 DeclineIndex_clean <- DeclineIndex |> 
-  select(Year, Plot, `Decline Index Average`)  
+  select(Year, Plot, `Decline Index Average`) |> 
+  rename(DIA = `Decline Index Average`)
 
 ## column returns invasive presence in walk to plot
 invasive_walk <- InvasivePlant |> 
@@ -124,11 +125,6 @@ CWD_sum <- WoodyDebris |>
 
 ## Standardize data
 
-#match_plot$Plot <- as.character(match_plot$Plot)
-#NativeSeedlings$Plot <- as.character(NativeSeedlings$Plot)
-#DeclineIndex_clean$Plot <- as.character(DeclineIndex_clean$Plot)
-#invasive_plot$Plot <- as.character(invasive_plot$Plot)
-#CWD_sum$Plot <- as.character(CWD_sum$Plot)
 #invasive_walk$Plot <- as.character(invasive_walk$Plot)
 
 #merge into one complete clean dataset
