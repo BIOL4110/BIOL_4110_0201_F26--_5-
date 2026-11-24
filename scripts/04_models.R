@@ -4,6 +4,7 @@ library(dplyr)
 library(performance)
 # install.packages("DHARMa")
 library(DHARMa)
+install.packages("glmmTMB")
 library(glmmTMB)
 
 #################################Invasive vs Native Seedling Abundance Model ##########################################################
