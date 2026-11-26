@@ -11,6 +11,13 @@ library(glmmTMB)
 
 #################################Invasive vs Native Seedling Abundance Model ##############################################################################################
 
+if (is.logical(OFBN_dataclean$invs_in_plot)) {
+  OFBN_dataclean$invs_in_plot <- factor(
+    OFBN_dataclean$invs_in_plot,
+    levels = c(FALSE, TRUE),
+    labels = c("Absent", "Present"))
+}
+
 glmm_invs_plot <- glmmTMB(NativeSeedlings ~ invs_in_plot + Year + (1|Plot), data = OFBN_dataclean, family = Gamma(link = "log"))
 
 glmm_invs_walk <- glmmTMB(NativeSeedlings ~ invs_walk + Year + (1|Plot), data = OFBN_dataclean, family = Gamma(link = "log"))
@@ -18,6 +25,7 @@ glmm_invs_walk <- glmmTMB(NativeSeedlings ~ invs_walk + Year + (1|Plot), data = 
 summary(glmm_invs_plot)
 
 summary(glmm_invs_walk)
+
 
 
 ################################# Native Seedling vs Decline index ########################################################################################################
@@ -60,7 +68,6 @@ glmm_model_CWD_DIA <- glmmTMB(NativeSeedlings ~ CWD_sum + DIA + Year + (1|Plot),
 # check_model(glmm_model_Invasive_DIA_CWD)
 # check_model(glmm_model_CWD_DIA)
 
-# OFBN_dataclean$Plot <- factor(OFBN_dataclean$Plot)
 
 ####################################### AIC ###############################################################################################################################
 
