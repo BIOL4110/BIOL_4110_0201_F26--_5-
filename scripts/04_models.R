@@ -1,6 +1,8 @@
 ## Make Linear Models
+install.packages("ggplot2")
 library(ggplot2)
 library(dplyr)
+install.packages("performance")
 library(performance)
 # install.packages("DHARMa")
 library(DHARMa)

@@ -1,8 +1,11 @@
 
  ### 05_plot_data ###
 
+install.packages("tidyverse")
 library(tidyverse)
+install.packages("broom")
 library(broom)
+install.packages("ggplot2")
 library(ggplot2)
 
 
@@ -55,12 +58,17 @@ OFBN_dataclean$invs_in_plot <- factor(
   levels = c(FALSE, TRUE),
   labels = c("Absent", "Present"))
 
+glmm_invs_plot <- glmmTMB(
+  NativeSeedlings ~ invs_in_plot + Year + (1|Plot),
+  data = OFBN_dataclean,
+  family = Gamma(link = "log"))
 
 # ggplot
 
-invs_vis <- visreg(glmm_invs_plot, "invs_in_plot",
-                   scale = "response",
-                   plot = FALSE)
+invs_vis <- visreg(
+  glmm_invs_plot, "invs_in_plot",
+  scale = "response",
+  plot = FALSE)
 
 
 ggplot(invs_vis$fit, aes(x = invs_in_plot)) +
@@ -82,7 +90,7 @@ ggplot(invs_vis$fit, aes(x = invs_in_plot)) +
     size = 3) +
   labs(x = "Invasive Plant Presence",
        y = "Native Tree Seedling Abundance") +
- # scale_y_log10()+
+ scale_y_log10()+
   theme_classic(base_size = 16)
   
 ## Decline Index Average
@@ -110,6 +118,7 @@ ggplot(DIA_vis$fit, aes(x = DIA)) +
     linewidth = 1) +
   labs(x = "Average Decline Index",
        y = "Native Tree Seedling Abundance") +
+  #scale_y_log10()+
   theme_classic(base_size = 16)
 
 
@@ -135,5 +144,5 @@ ggplot(CWD_vis$fit, aes(x = CWD_sum)) +
     linewidth = 1) +
   labs(x = "Total Woody Debris Diameter (cm)",
        y = "Native Tree Seedling Abundance") +
+  #scale_y_log10()+
   theme_classic(base_size = 14)
-  

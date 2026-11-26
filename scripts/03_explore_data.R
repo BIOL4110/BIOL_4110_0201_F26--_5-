@@ -6,8 +6,11 @@
 #https://www.washstat.org/seminars/2015/20150428_datascience_docs/data-wrangling-cheatsheet.pdf
 #https://dplyr.tidyverse.org/reference/across.html
 
+install.packages("here")
 library(here)
+install.packages("readr")
 library(readr)
+install.packages("dplyr")
 library(dplyr)
 
 # filter raw datasets to only include entries from 2008 and 2014 and standardize the data to chr
