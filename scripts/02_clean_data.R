@@ -8,7 +8,7 @@
 #-> we need to use these to ensure that all years and plots are in the same format to join together final plot
 
 library(dplyr)
-
+ 
 #clean woody debris data
 WoodyDebris_clean <- Woodydebris_data |>
   select(Year, Plot, `Diameter Debris (cm)`) |>
