@@ -20,6 +20,6 @@ For this reason, Plot2 was dropped due to missing Diameter Debris (cm) values.
 | invs_in_plot | Indicates whether an invasive species was detected inside the plot | TRUE = present, FALSE = absent |
 | invs_walk | Indicates whether an invasive species was detected on the walk to plot | TRUE = present, FALSE = absent |
 | CWD_sum | Sum of Diameter debris (cm) for each plot year combination | cm |
-| Decline Index average | Average decline index   | X |
+| Decline Index average | Average decline index   | % |
 
 
