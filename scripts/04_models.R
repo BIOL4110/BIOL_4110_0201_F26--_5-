@@ -11,6 +11,7 @@ library(glmmTMB)
 
 #################################Invasive vs Native Seedling Abundance Model ##############################################################################################
 
+## check if the levels of the logical operator are still the same after converting invasive in plot to a factor
 if (is.logical(OFBN_dataclean$invs_in_plot)) {
   OFBN_dataclean$invs_in_plot <- factor(
     OFBN_dataclean$invs_in_plot,
@@ -20,9 +21,19 @@ if (is.logical(OFBN_dataclean$invs_in_plot)) {
 
 glmm_invs_plot <- glmmTMB(NativeSeedlings ~ invs_in_plot + Year + (1|Plot), data = OFBN_dataclean, family = Gamma(link = "log"))
 
-glmm_invs_walk <- glmmTMB(NativeSeedlings ~ invs_walk + Year + (1|Plot), data = OFBN_dataclean, family = Gamma(link = "log"))
 
 summary(glmm_invs_plot)
+
+## check if the levels of the logical operator are still the same after converting invasive walk to plot to a factor
+if (is.logical(OFBN_dataclean$invs_walk)) {
+  OFBN_dataclean$invs_walk <- factor(
+    OFBN_dataclean$invs_walk,
+    levels = c(FALSE, TRUE),
+    labels = c("Absent", "Present"))
+}
+
+glmm_invs_walk <- glmmTMB(NativeSeedlings ~ invs_walk + Year + (1|Plot), data = OFBN_dataclean, family = Gamma(link = "log"))
+
 
 summary(glmm_invs_walk)
 
