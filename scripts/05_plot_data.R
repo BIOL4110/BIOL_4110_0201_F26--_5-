@@ -53,25 +53,6 @@ library(visreg)
 
 ## Invasive
 
-#OFBN_dataclean$invs_in_plot <- factor(
-  #OFBN_dataclean$invs_in_plot,
-  #levels = c(FALSE, TRUE),
-  #labels = c("Absent", "Present"))
-
-#if (is.logical(OFBN_dataclean$invs_in_plot)) {
- # OFBN_dataclean$invs_in_plot <- factor(
-  #  OFBN_dataclean$invs_in_plot,
-   # levels = c(FALSE, TRUE),
-    #labels = c("Absent", "Present"))
-  #}
-
-#glmm_invs_plot <- glmmTMB(
- # NativeSeedlings ~ invs_in_plot + Year + (1|Plot),
-  #data = OFBN_dataclean,
-  #family = Gamma(link = "log"))
-
-
-# ggplot
 
 invs_in_plot <- visreg(
   glmm_invs_plot, "invs_in_plot",
@@ -153,9 +134,9 @@ ggplot(DIA_vis$fit, aes(x = DIA)) +
     aes(y = visreg_fit),
     color = "darkgreen",
     linewidth = 1) +
-  labs(x = "Average Decline Index",
+  labs(x = "Average Decline Index (%)",
        y = "Native Tree Seedling Abundance") +
-  #scale_y_log10()+
+  scale_y_log10()+
   theme_classic(base_size = 16)
 
 
@@ -181,5 +162,5 @@ ggplot(CWD_vis$fit, aes(x = CWD_sum)) +
     linewidth = 1) +
   labs(x = "Total Woody Debris Diameter (cm)",
        y = "Native Tree Seedling Abundance") +
-  # scale_y_log10()+
-  theme_classic(base_size = 14)
+  scale_y_log10()+
+  theme_classic(base_size = 16)
