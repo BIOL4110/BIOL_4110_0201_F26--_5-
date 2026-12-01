@@ -45,7 +45,7 @@ glmm_DIA <- glmmTMB(NativeSeedlings ~ DIA + Year + (1|Plot), data = OFBN_datacle
 
 summary(glmm_DIA)
 
-# check_model(glmm_DIA)
+check_model(glmm_DIA)
 
 ######################################### Native vs CWD ###################################################################################################################
 

@@ -164,3 +164,41 @@ ggplot(CWD_vis$fit, aes(x = CWD_sum)) +
        y = "Native Tree Seedling Abundance") +
   scale_y_log10()+
   theme_classic(base_size = 16)
+
+
+## Baseline Model
+
+Year_vis <- visreg(
+  glmm_year, "Year",
+  scale = "response",
+  predict = list(re.form = NA),
+  plot = FALSE)
+
+Year_vis <- visreg(
+  glmm_year, "Year",
+  scale = "response",
+  predict = list(re.form = NA),
+  nn = 2,
+  plot = FALSE)
+
+ggplot(Year_vis$fit, aes(x = factor(Year))) +
+  geom_jitter(
+    data = model.frame(glmm_year),
+    aes(y = NativeSeedlings),
+    width = 0.15,
+    height = 0,
+    alpha = 0.4,
+    size = 1.5) +
+  geom_errorbar(
+    aes(ymin = visreg_lwr, ymax = visreg_upr),
+    color = "darkgreen",
+    width = 0.15,
+    linewidth = 1) +
+  geom_point(
+    aes(y = visreg_fit),
+    color = "darkgreen",
+    size = 3) +
+  labs(x = "Year",
+       y = "Native Tree Seedling Abundance") +
+  scale_y_log10() +
+  theme_classic(base_size = 35)
