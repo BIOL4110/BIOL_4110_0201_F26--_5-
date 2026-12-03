@@ -2,12 +2,13 @@
  ### 05_plot_data ###
 
 ################################ visreg Plots ##################################
-  
+
+install.packages("visreg")  
 library(visreg)
 
 ## Invasive
 
-invs_in_plot <- visreg(
+invs_vis <- visreg(
   glmm_invs_plot, "invs_in_plot",
   scale = "response",
   plot = FALSE)
@@ -92,8 +93,6 @@ ggplot(DIA_vis$fit, aes(x = DIA)) +
 
 
 ## Woody Debris
-
-names(CWD_vis$fit)
 
 CWD_vis <- visreg(glmm_CWD, "CWD_sum", scale = "response", plot = FALSE)
 

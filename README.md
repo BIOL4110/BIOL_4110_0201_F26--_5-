@@ -32,14 +32,12 @@ We acknowledge the Ontario Ministry of the Environment, Conservation and Parks O
 Visit github repository: 
 https://github.com/BIOL4110/BIOL_4110_0201_F26--_5-/tree/main/data/raw
 
-### Order of Scrips
+### Order of Scripts
 
 1. 01_download_data.R
 2. 02_clean_data.R
-3. 03_explore_data.R
-4. 04_join_data.R
-5. 05_plot_data.R
-6. data_dictionary.R
+3. 04_models.R
+4. 05_plot_data.R
 
 ### Required R packages and versions
 

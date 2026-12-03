@@ -5,6 +5,7 @@
 library(ggplot2)
 library(dplyr)
 library(performance)
+install.packages("glmmTMB")
 library(glmmTMB)
 
 #################################Invasive vs Native Seedling Abundance Model ##############################################################################################
