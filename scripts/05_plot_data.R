@@ -1,58 +1,11 @@
 
  ### 05_plot_data ###
 
-install.packages("tidyverse")
-library(tidyverse)
-install.packages("broom")
-library(broom)
-install.packages("ggplot2")
-library(ggplot2)
-
-
-#create a plot for each hypothesis
-
-# Native VS Invasive in Plot
-
-ggplot(OFBN_dataclean, aes(x = factor(invs_in_plot), y = NativeSeedlings,fill=factor(invs_in_plot))) +
-  geom_boxplot(color = "black") +
-  labs(x = "Invasive Plant Presence",
-    y = "Native Seedling Abundance",
-    fill = "Invasive Presence")+
-  scale_x_discrete(labels = c("Absent", "Present")) +
-  scale_fill_manual(
-    values = c("lightgrey", "darkgreen"),
-    labels = c("Absent", "Present")) +
-  scale_color_manual(
-    values = c("grey40", "darkgreen")) +
-  theme_classic()
-
-# Native VS Decline Index Average
-
-ggplot(OFBN_dataclean,aes(x=DIA, y=NativeSeedlings))+
-  geom_point()+
-  geom_smooth(method="lm", color="darkgreen")+
-  xlab("Decline Index Average")+
-  ylab("Native Seedling Abundance")+
-  theme_classic()
-
-# Native VS Woody Debris
-
-ggplot(OFBN_dataclean,aes(x=CWD_sum, y=NativeSeedlings))+
-    geom_point()+
-    geom_smooth(method="lm", color="darkgreen")+
-  xlab("Mean Woody Debris Diameter (cm)")+
-    ylab("Native Seedling Abundance")+
-    theme_classic()
-
-
 ################################ visreg Plots ##################################
   
-install.packages("visreg")
 library(visreg)
 
-
 ## Invasive
-
 
 invs_in_plot <- visreg(
   glmm_invs_plot, "invs_in_plot",
@@ -112,8 +65,6 @@ ggplot(invs_walk_vis$fit, aes(x = invs_walk)) +
 
 
 ## Decline Index Average
-
-visreg(glmm_DIA, "DIA", scale = "response", gg = TRUE)
 
 
 DIA_vis <- visreg(glmm_DIA, "DIA",
@@ -201,4 +152,4 @@ ggplot(Year_vis$fit, aes(x = factor(Year))) +
   labs(x = "Year",
        y = "Native Tree Seedling Abundance") +
   scale_y_log10() +
-  theme_classic(base_size = 35)
+  theme_classic(base_size = 16)

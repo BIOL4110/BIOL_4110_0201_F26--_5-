@@ -22,23 +22,3 @@
 
 # model_CWD_DIA <- glm(NativeSeedlings ~ CWD_sum + `Decline Index Average`, data = OFBN_dataclean, family = Gamma(link = "log"))
 
-
-
-
-
-#OFBN_dataclean$invs_in_plot <- factor(
-#OFBN_dataclean$invs_in_plot,
-#levels = c(FALSE, TRUE),
-#labels = c("Absent", "Present"))
-
-#if (is.logical(OFBN_dataclean$invs_in_plot)) {
-# OFBN_dataclean$invs_in_plot <- factor(
-#  OFBN_dataclean$invs_in_plot,
-# levels = c(FALSE, TRUE),
-#labels = c("Absent", "Present"))
-#}
-
-#glmm_invs_plot <- glmmTMB(
-# NativeSeedlings ~ invs_in_plot + Year + (1|Plot),
-#data = OFBN_dataclean,
-#family = Gamma(link = "log"))

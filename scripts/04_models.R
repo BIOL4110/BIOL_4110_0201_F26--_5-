@@ -1,12 +1,10 @@
-## Make Linear Models
-install.packages("ggplot2")
+# 04_models
+
+
+## Make glmm Models
 library(ggplot2)
 library(dplyr)
-install.packages("performance")
 library(performance)
-# install.packages("DHARMa")
-# library(DHARMa)
-install.packages("glmmTMB")
 library(glmmTMB)
 
 #################################Invasive vs Native Seedling Abundance Model ##############################################################################################
@@ -24,6 +22,9 @@ glmm_invs_plot <- glmmTMB(NativeSeedlings ~ invs_in_plot + Year + (1|Plot), data
 
 summary(glmm_invs_plot)
 
+## ensure that model fit our data
+# check_model(glmm_invs_plot)
+
 ## check if the levels of the logical operator are still the same after converting invasive walk to plot to a factor
 if (is.logical(OFBN_dataclean$invs_walk)) {
   OFBN_dataclean$invs_walk <- factor(
@@ -37,7 +38,8 @@ glmm_invs_walk <- glmmTMB(NativeSeedlings ~ invs_walk + Year + (1|Plot), data = 
 
 summary(glmm_invs_walk)
 
-
+## ensure that model fit our data
+# check_model(glmm_invs_walk)
 
 ################################# Native Seedling vs Decline index ########################################################################################################
 
@@ -45,7 +47,8 @@ glmm_DIA <- glmmTMB(NativeSeedlings ~ DIA + Year + (1|Plot), data = OFBN_datacle
 
 summary(glmm_DIA)
 
-check_model(glmm_DIA)
+## ensure that model fit our data
+#check_model(glmm_DIA)
 
 ######################################### Native vs CWD ###################################################################################################################
 
@@ -53,7 +56,7 @@ glmm_CWD <- glmmTMB(NativeSeedlings ~ CWD_sum + Year + (1|Plot), data = OFBN_dat
 
 summary(glmm_CWD)
 
-
+## ensure that model fit our data
 # check_model(glmm_CWD)
 
 ################################### Null model with just year #############################################################################################################
@@ -62,6 +65,7 @@ glmm_year <- glmmTMB(NativeSeedlings ~ Year + (1|Plot), data = OFBN_dataclean, f
 
 summary(glmm_year)
 
+## ensure that model fit our data
 # check_model(glmm_year)
 
 ################################# Multiple predictor models ###############################################################################################################
@@ -74,6 +78,8 @@ glmm_model_Invasive_DIA_CWD <- glmmTMB(NativeSeedlings ~ invs_in_plot + DIA + CW
 
 glmm_model_CWD_DIA <- glmmTMB(NativeSeedlings ~ CWD_sum + DIA + Year + (1|Plot), data = OFBN_dataclean, family = Gamma(link = "log"))
 
+
+## ensure that model fit our data
 # check_model(glmm_model_Invasive_CWD)
 # check_model(glmm_model_Invasive_DIA)
 # check_model(glmm_model_Invasive_DIA_CWD)

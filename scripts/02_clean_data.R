@@ -1,69 +1,124 @@
-
-    ## Clean All Data ##
-
-#other sources used 
-# as.integer(): https://stat.ethz.ch/R-manual/R-devel/library/base/html/integer.html
-# as.character(): https://stat.ethz.ch/R-manual/R-devel/library/base/html/character.html
-# trimws(): https://stat.ethz.ch/R-manual/R-devel/library/base/html/trimws.html
-#-> we need to use these to ensure that all years and plots are in the same format to join together final plot
-
-library(dplyr)
+# 02_clean_data
  
-#clean woody debris data
-WoodyDebris_clean <- Woodydebris_data |>
-  select(Year, Plot, `Diameter Debris (cm)`) |>
-  filter(Year %in% c(2008, 2014)) |>
-  mutate(Year = as.integer(Year), Plot = trimws(as.character(Plot))) |>
-  group_by(Year, Plot) |>
-  summarise(
-    Mean_Debris_Diameter_cm = mean(`Diameter Debris (cm)`, na.rm = TRUE),
-    .groups = "drop")
+   ## Clean All Data ##
 
-View(WoodyDebris_clean)
+library(here)
+library(readr)
+library(dplyr) 
 
-#clean treeRegan data
-TreeRegen_clean <- TreeRegen_data |>
-  select(Year, Plot, Total_Seedlings) |>
-  filter(Year %in% c(2008, 2014)) |>
-  mutate(Year = as.integer(Year), Plot = trimws(as.character(Plot))) |>
-  group_by(Year, Plot) |>
-  summarise(
-    NativeSeedlings = sum(Total_Seedlings),
-    .groups = "drop")
+# filter raw datasets to only include entries from 2008 and 2014 and standardize the data to chr
 
-View(TreeRegen_clean)
+WoodyDebris <- Woodydebris_data |> 
+  filter(Year %in% c(2008, 2014)) |> 
+  mutate(Plot = as.character(Plot))
 
-#clean Invasive Plant data 
-InvasivePlant_clean <- InvasivePlant_data |>
-  select(Year, Plot, InsidePlot) |>
-  filter(Year %in% c(2008, 2014)) |>
-  mutate(Year = as.integer(Year), Plot = trimws(as.character(Plot))) |>
-  group_by(Year, Plot) |>
-  summarise(
-    invs_pr = any(InsidePlot %in% "Present"),
-    all_absent = all(InsidePlot %in% "Absent"),
-    .groups = "drop") |>
-  filter(invs_pr | all_absent) |>
-  select(Year, Plot, invs_pr)
+TreeRegen <- TreeRegen_data |> 
+  filter(Year %in% c(2008, 2014)) |> 
+  mutate(Plot = as.character(Plot))
 
-View(InvasivePlant_clean)
+InvasivePlant <- InvasivePlant_data |> 
+  filter(Year %in% c(2008, 2014)) |> 
+  mutate(Plot = as.character(Plot))
 
-#clean decline index data
-DeclineIndex_clean <- DeclineIndex_data |>
-  select(Year, Plot, `Decline Index Average`) |>
-  filter(Year %in% c(2008, 2014)) |>
-  mutate(Year = as.integer(Year), Plot = trimws(as.character(Plot))) |>
-  distinct() |>
-  arrange(Year, Plot)
 
-View(DeclineIndex_clean)
+DeclineIndex <- DeclineIndex_data |> 
+  filter(Year %in% c(2008, 2014)) |> 
+  mutate(Plot = as.character(Plot),
+         Year = as.numeric(Year))
 
-##column returns sum of Diameter of debris 
+#remove repeated plot - year entries
 
-CWD_sum <- WoodyDebris |> 
+woody_plots <- WoodyDebris |> 
+  distinct(Plot, Year)
+
+TreeRegen_plots <- TreeRegen |> 
+  distinct(Plot, Year)
+
+InvasivePlant_plots <- InvasivePlant |> 
+  distinct(Plot, Year)
+
+DeclineIndex_plots <- DeclineIndex |> 
+  distinct(Plot, Year)
+
+#find matching plots and years across datasets
+#plot 2 removed due to missing cwd entry
+
+match_plot <- woody_plots |> 
+  inner_join(TreeRegen_plots, by = c("Plot", "Year")) |> 
+  inner_join(InvasivePlant_plots, by = c("Plot", "Year")) |> 
+  inner_join(DeclineIndex_plots, by = c("Plot", "Year")) |> 
+  filter(Plot != "2")
+
+match_plot |> 
+  count(Year)
+
+##Wanted to determine what tree species we were working with
+#rename column name 
+
+TreeRegen <- TreeRegen |> 
+  rename(Common_Name = 'Common Name',
+         Latin_Name = 'Latin Name')
+
+#list all tree species names by common and Latin name, removes NA values which are dead/ decomposing trees
+Trees <- TreeRegen |> 
+  distinct(Common_Name, Latin_Name) |>
+  na.omit()
+
+#determined native status of trees returned by the list using The Tree Atlas and compiled into new dataset: TreeSpecies_data 
+View(TreeSpecies_data)
+
+#select Species ID and Native status
+NativeStatus <- TreeSpecies_data |> 
+  select(TreeSpecies_ID, Native)  
+
+#add native status to regeneration data by matching species ID
+TreeRegenStatus <- TreeRegen |> 
+  left_join(NativeStatus, by = "TreeSpecies_ID")
+
+#calculate total seedling abundance
+#sum native seedlings for each plot in each year
+
+NativeSeedlings <- TreeRegenStatus |> 
+  filter(Native == "YES") |> 
   group_by(Plot, Year) |> 
-  summarise(CWD_sum = sum(`Diameter Debris (cm)`, na.rm =  TRUE),
+  summarise(NativeSeedlings = sum(Total_Seedlings), .groups = "drop") 
+
+#determine plots with invasive species and match inside plots
+
+
+## returns column with invasive presences where TRUE = Present, FALSE = Absent
+invasive_plot <- InvasivePlant |> 
+  group_by(Plot, Year) |> 
+  summarise(invs_in_plot = any(InsidePlot == "Present", na.rm = TRUE), 
             .groups = "drop")
 
-View(CWD_sum)
-  
+View(invasive_plot)
+
+## decline index change from character to numeric
+
+DeclineIndex_clean <- DeclineIndex |> 
+  select(Year, Plot, `Decline Index Average`) |> 
+  rename(DIA = `Decline Index Average`)
+
+## column returns invasive presence in walk to plot
+invasive_walk <- InvasivePlant |> 
+  group_by(Plot, Year) |> 
+  summarise(invs_walk = any(WalktoPlot == "Present", na.rm = TRUE) == TRUE, 
+            .groups = "drop")
+
+##column returns sum of Diameter of debris 
+CWD_sum <- WoodyDebris |> 
+  group_by(Plot, Year) |> 
+  summarise(CWD_sum = sum(`Diameter Debris (cm)`, na.rm = TRUE),
+            .groups = "drop") 
+
+
+#merge into one complete clean dataset
+#if using only inside plot observations change "invasive_presence" to "invasive_plot"
+OFBN_dataclean <- match_plot |> 
+  left_join(NativeSeedlings, by = c("Plot", "Year")) |> 
+  left_join(DeclineIndex_clean, by = c("Plot", "Year")) |> 
+  left_join(CWD_sum, by = c("Plot", "Year")) |> 
+  left_join(invasive_walk, by = c("Plot", "Year")) |> 
+  left_join(invasive_plot, by = c("Plot", "Year"))
+View(OFBN_dataclean)
