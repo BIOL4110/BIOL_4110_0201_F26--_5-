@@ -7,7 +7,8 @@ library(dplyr)
 library(performance)
 install.packages("glmmTMB")
 library(glmmTMB)
-
+install.packages("see")
+library(see)
 #################################Invasive vs Native Seedling Abundance Model ##############################################################################################
 
 ## check if the levels of the logical operator are still the same after converting invasive in plot to a factor
