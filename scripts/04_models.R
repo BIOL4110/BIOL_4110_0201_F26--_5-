@@ -91,3 +91,14 @@ glmm_model_CWD_DIA <- glmmTMB(NativeSeedlings ~ CWD_sum + DIA + Year + (1|Plot),
 ####################################### AIC ###############################################################################################################################
 
 AIC(glmm_invs_plot, glmm_invs_walk, glmm_DIA, glmm_CWD, glmm_year, glmm_model_Invasive_CWD, glmm_model_Invasive_DIA, glmm_model_Invasive_DIA_CWD, glmm_model_CWD_DIA)
+
+
+### Confidence Intervals ###
+
+confint(glmm_invs_plot, method = "wald")
+confint(glmm_invs_walk, method = "wald")
+confint(glmm_DIA, method = "wald")
+confint(glmm_CWD, method = "wald")
+confint(glmm_year, method = "wald")
+
+
