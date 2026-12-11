@@ -1,5 +1,22 @@
 ## Package citations
 
+  Breheny P, Burchett W (2017). “Visualization of Regression Models Using 
+  visreg.” _The R Journal_, *9*(2), 56-71. doi:10.32614/RJ-2017-046 
+  <https://doi.org/10.32614/RJ-2017-046>. 
+  <https://doi.org/10.32614/RJ-2017-046>.
+
+  H. Wickham. ggplot2: Elegant Graphics for Data Analysis. Springer-Verlag 
+  New York, 2016. 
+
+  McGillycuddy M, Warton DI, Popovic G, Bolker BM (2025). “Parsimoniously Fitting Large Multivariate Random Effects in glmmTMB.” Journal     of Statistical Software, 112(1), 1-19. doi:10.18637/jss.v112.i01 
+  https://doi.org/10.18637/jss.v112.i01.
+
+  Mollie E. Brooks, Kasper Kristensen, Koen J. van Benthem, Arni Magnusson, 
+  Casper W. Berg, Anders Nielsen, Hans J. Skaug, Martin Maechler and 
+  Benjamin M. Bolker (2017). glmmTMB Balances Speed and Flexibility Among 
+  Packages for Zero-inflated Generalized Linear Mixed Modeling. The R 
+  Journal, 9(2), 378-400. doi: 10.32614/RJ-2017-066.
+
   Müller K (2025). _here: A Simpler Way to Find Your Files_.
   doi:10.32614/CRAN.package.here
   <https://doi.org/10.32614/CRAN.package.here>. R package version 1.0.2,
@@ -8,6 +25,10 @@
   Lüdecke et al., (2021). performance: An R Package for Assessment,
   Comparison and Testing of Statistical Models. Journal of Open Source
   Software, 6(60), 3139. https://doi.org/10.21105/joss.03139
+
+  Lüdecke et al., (2021). see: An R Package for Visualizing Statistical 
+  Models. Journal of Open Source Software, 6(64), 3393. 
+  https://doi.org/10.21105/joss.03393 
 
   Robinson D, Hayes A, Couch S, Hvitfeldt E (2026). _broom: Convert
   Statistical Objects into Tidy Tibbles_. doi:10.32614/CRAN.package.broom
