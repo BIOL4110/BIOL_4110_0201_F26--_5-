@@ -40,6 +40,8 @@ For more information view: https://rstudio.github.io/renv/articles/renv.html
 The renv.lock file records package names and versions used in this project. 
 To recreate our project environment, open BIOL_4110_Group_5_Project.Rproj and run: renv::restore() in the R console
 
+Package citations can also be found in docs/package_citations.bib 
+
 Once the required packages have been installed, scripts can be run
 
 ### Order of Scripts
@@ -48,7 +50,3 @@ Once the required packages have been installed, scripts can be run
 2. 02_clean_data.R
 3. 04_models.R
 4. 05_plot_data.R
-
-### Required R packages and versions
-
-Package citations can be found in docs/package_citations.bib
