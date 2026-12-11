@@ -94,7 +94,7 @@ invasive_plot <- InvasivePlant |>
 
 View(invasive_plot)
 
-## decline index change from character to numeric
+## returns column with Decline Index average, plot, and year, renames to DIA
 
 DeclineIndex_clean <- DeclineIndex |> 
   select(Year, Plot, `Decline Index Average`) |> 
