@@ -122,3 +122,10 @@ OFBN_dataclean <- match_plot |>
   left_join(invasive_walk, by = c("Plot", "Year")) |> 
   left_join(invasive_plot, by = c("Plot", "Year"))
 View(OFBN_dataclean)
+
+#save clean dataset as a csv
+
+clean_dataset <- readr::write_csv(
+  OFBN_dataclean,
+  here::here("data", "clean", "OFBN_dataclean.csv")
+)
