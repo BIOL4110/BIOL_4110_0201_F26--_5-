@@ -35,6 +35,11 @@
   <https://doi.org/10.32614/CRAN.package.broom>. R package version 1.0.13,
   <https://CRAN.R-project.org/package=broom>.
 
+  Ushey K, Wickham H (2026). _renv: Project Environments_.
+  doi:10.32614/CRAN.package.renv
+  <https://doi.org/10.32614/CRAN.package.renv>. R package version 1.3.1,
+  <https://CRAN.R-project.org/package=renv>.
+
   Wickham H, François R, Henry L, Müller K, Vaughan D (2026). _dplyr: A
   Grammar of Data Manipulation_. doi:10.32614/CRAN.package.dplyr
   <https://doi.org/10.32614/CRAN.package.dplyr>. R package version 1.2.1,
