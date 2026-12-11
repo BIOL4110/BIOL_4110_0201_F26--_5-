@@ -100,11 +100,6 @@ DeclineIndex_clean <- DeclineIndex |>
   select(Year, Plot, `Decline Index Average`) |> 
   rename(DIA = `Decline Index Average`)
 
-## column returns invasive presence in walk to plot
-invasive_walk <- InvasivePlant |> 
-  group_by(Plot, Year) |> 
-  summarise(invs_walk = any(WalktoPlot == "Present", na.rm = TRUE) == TRUE, 
-            .groups = "drop")
 
 ##column returns sum of Diameter of debris 
 CWD_sum <- WoodyDebris |> 
@@ -114,12 +109,10 @@ CWD_sum <- WoodyDebris |>
 
 
 #merge into one complete clean dataset
-#if using only inside plot observations change "invasive_presence" to "invasive_plot"
 OFBN_dataclean <- match_plot |> 
   left_join(NativeSeedlings, by = c("Plot", "Year")) |> 
   left_join(DeclineIndex_clean, by = c("Plot", "Year")) |> 
   left_join(CWD_sum, by = c("Plot", "Year")) |> 
-  left_join(invasive_walk, by = c("Plot", "Year")) |> 
   left_join(invasive_plot, by = c("Plot", "Year"))
 View(OFBN_dataclean)
 
