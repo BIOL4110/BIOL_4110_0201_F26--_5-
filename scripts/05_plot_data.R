@@ -11,7 +11,8 @@ library(visreg)
 invs_vis <- visreg(
   glmm_invs_plot, "invs_in_plot",
   scale = "response",
-  plot = FALSE)
+  plot = FALSE,
+  predict = list(re.form = NA))
 
 ggplot(invs_vis$fit, aes(x = invs_in_plot)) +
   geom_jitter(
@@ -39,7 +40,8 @@ ggplot(invs_vis$fit, aes(x = invs_in_plot)) +
 invs_walk_vis <- visreg(
   glmm_invs_walk, "invs_walk",
   scale = "response",
-  plot = FALSE)
+  plot = FALSE,
+  predict = list(re.form = NA))
 
 
 ggplot(invs_walk_vis$fit, aes(x = invs_walk)) +
@@ -70,7 +72,8 @@ ggplot(invs_walk_vis$fit, aes(x = invs_walk)) +
 
 DIA_vis <- visreg(glmm_DIA, "DIA",
                   scale = "response",
-                  plot = FALSE)
+                  plot = FALSE,
+                  predict = list(re.form = NA))
 
 ggplot(DIA_vis$fit, aes(x = DIA)) +
   geom_ribbon(
@@ -94,7 +97,7 @@ ggplot(DIA_vis$fit, aes(x = DIA)) +
 
 ## Woody Debris
 
-CWD_vis <- visreg(glmm_CWD, "CWD_sum", scale = "response", plot = FALSE)
+CWD_vis <- visreg(glmm_CWD, "CWD_sum", scale = "response", plot = FALSE, predict = list(re.form = NA))
 
 ggplot(CWD_vis$fit, aes(x = CWD_sum)) +
   geom_ribbon(
@@ -117,12 +120,6 @@ ggplot(CWD_vis$fit, aes(x = CWD_sum)) +
 
 
 ## Baseline Model
-
-Year_vis <- visreg(
-  glmm_year, "Year",
-  scale = "response",
-  predict = list(re.form = NA),
-  plot = FALSE)
 
 Year_vis <- visreg(
   glmm_year, "Year",
