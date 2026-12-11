@@ -130,4 +130,48 @@ ggplot(glm_model_CWD,aes(x=CWD_sum, y=NativeSeedlings))+
   theme_classic()
 
 
+## check if the levels of the logical operator are still the same after converting invasive walk to plot to a factor
+if (is.logical(OFBN_dataclean$invs_walk)) {
+  OFBN_dataclean$invs_walk <- factor(
+    OFBN_dataclean$invs_walk,
+    levels = c(FALSE, TRUE),
+    labels = c("Absent", "Present"))
+}
+
+glmm_invs_walk <- glmmTMB(NativeSeedlings ~ invs_walk + Year + (1|Plot), data = OFBN_dataclean, family = Gamma(link = "log"))
+
+
+summary(glmm_invs_walk)
+
+
+# invasive walk plot
+
+invs_walk_vis <- visreg(
+  glmm_invs_walk, "invs_walk",
+  scale = "response",
+  plot = FALSE,
+  predict = list(re.form = NA))
+
+
+ggplot(invs_walk_vis$fit, aes(x = invs_walk)) +
+  geom_jitter(
+    data = model.frame(glmm_invs_walk),
+    aes(y = NativeSeedlings),
+    width = 0.15,
+    height = 0,
+    alpha = 0.4,
+    size = 1.4) +
+  geom_errorbar(
+    aes(ymin = visreg_lwr, ymax = visreg_upr),
+    color = "darkgreen",
+    width = 0.15,
+    linewidth = 1) +
+  geom_point(
+    aes(y = visreg_fit),
+    color = "darkgreen",
+    size = 3) +
+  labs(x = "Invasive Plant Presence Walk To Plot",
+       y = "Native Tree Seedling Abundance") +
+  scale_y_log10()+
+  theme_classic(base_size = 16)
 

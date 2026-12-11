@@ -5,9 +5,7 @@
 library(ggplot2)
 library(dplyr)
 library(performance)
-install.packages("glmmTMB")
 library(glmmTMB)
-install.packages("see")
 library(see)
 #################################Invasive vs Native Seedling Abundance Model ##############################################################################################
 
@@ -26,19 +24,6 @@ summary(glmm_invs_plot)
 
 ## ensure that model fit our data
 # check_model(glmm_invs_plot)
-
-## check if the levels of the logical operator are still the same after converting invasive walk to plot to a factor
-if (is.logical(OFBN_dataclean$invs_walk)) {
-  OFBN_dataclean$invs_walk <- factor(
-    OFBN_dataclean$invs_walk,
-    levels = c(FALSE, TRUE),
-    labels = c("Absent", "Present"))
-}
-
-glmm_invs_walk <- glmmTMB(NativeSeedlings ~ invs_walk + Year + (1|Plot), data = OFBN_dataclean, family = Gamma(link = "log"))
-
-
-summary(glmm_invs_walk)
 
 ## ensure that model fit our data
 # check_model(glmm_invs_walk)
@@ -90,13 +75,12 @@ glmm_model_CWD_DIA <- glmmTMB(NativeSeedlings ~ CWD_sum + DIA + Year + (1|Plot),
 
 ####################################### AIC ###############################################################################################################################
 
-AIC(glmm_invs_plot, glmm_invs_walk, glmm_DIA, glmm_CWD, glmm_year, glmm_model_Invasive_CWD, glmm_model_Invasive_DIA, glmm_model_Invasive_DIA_CWD, glmm_model_CWD_DIA)
+AIC(glmm_invs_plot, glmm_DIA, glmm_CWD, glmm_year, glmm_model_Invasive_CWD, glmm_model_Invasive_DIA, glmm_model_Invasive_DIA_CWD, glmm_model_CWD_DIA)
 
 
 ### Confidence Intervals ###
 
 confint(glmm_invs_plot, method = "wald")
-confint(glmm_invs_walk, method = "wald")
 confint(glmm_DIA, method = "wald")
 confint(glmm_CWD, method = "wald")
 confint(glmm_year, method = "wald")
