@@ -45,9 +45,6 @@
   <https://doi.org/10.32614/CRAN.package.dplyr>. R package version 1.2.1,
   <https://CRAN.R-project.org/package=dplyr>.
 
-  H. Wickham. ggplot2: Elegant Graphics for Data Analysis. Springer-Verlag
-  New York, 2016.
-
   Wickham H, Hester J, Bryan J (2026). _readr: Read Rectangular Text Data_.
   doi:10.32614/CRAN.package.readr
   <https://doi.org/10.32614/CRAN.package.readr>. R package version 2.2.0,
