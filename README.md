@@ -57,4 +57,4 @@ Once the required packages have been installed, scripts can be run in the follow
 3. 04_models.R  
 4. 05_plot_data.R
 
-The final research report can be found [here](https://github.com/BIOL4110/BIOL_4110_0201_F26--_5-/tree/main/BIOL 4110 Final Report.pdf)
+The final research report can be found [here](https://github.com/BIOL4110/BIOL_4110_0201_F26--_5-/tree/main/BIOL4110FinalReport.pdf) 
