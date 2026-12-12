@@ -1,5 +1,5 @@
 # BIOL_4110_0201_F26--_5-
-Group 5 projects
+Group 5 project - Avery Clandfield, Jakob Ducharme, Keira Stanley, Savanna Spitale, Alecsa Villneuve
 
 ## Project Overview
 
@@ -52,7 +52,9 @@ Once the required packages have been installed, scripts can be run in the follow
 
 ### Order of Scripts
 
-1. 01_download_data.R 
-2. 02_clean_data.R
-3. 04_models.R
+1. 01_download_data.R
+2. 02_clean_data.R 
+3. 04_models.R  
 4. 05_plot_data.R
+
+The final research report can be found [here]()
